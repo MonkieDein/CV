@@ -31,6 +31,7 @@ Follow these preferences whenever making edits — they reflect explicit owner d
    - PADI Open Water Diver (2012)
 9. **Running Goals (2027)**: Sub 3:30 Full Marathon & Sub 1:30 Half Marathon (displayed on `running.html`).
 10. **Header Music Player**: Present in `.nav-actions` on every HTML page, **defaulted to OFF** (never autoplays on first visit). Keep only compressed `.mp3` tracks in `assets/music/` with unique names (no `(1)`/`(2)` suffixes or large `.wav` files).
+11. **No Behind-the-Scenes / Implementation Copy on Public Pages**: Never write technical plumbing, data-sync instructions, or developer notes into visitor-facing HTML text (e.g., no *"Auto-synced via GitHub Actions"*, *"Amazfit Bip → Zepp → Intervals.icu"*, *"Instagram does not allow embedding..."*, *"Default Off"*, or setup tips). Keep all public copy clean and content-focused; put technical/workflow details only in `agent.md` and `skills.md`.
 
 ---
 

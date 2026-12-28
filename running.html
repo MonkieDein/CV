@@ -51,7 +51,7 @@
           <div class="music-popover" id="musicPopover" role="region" aria-label="Music player controls">
             <div class="music-pop-head">
               <div>
-                <div class="music-now-label" id="musicStatusLabel">Paused · Default Off</div>
+                <div class="music-now-label" id="musicStatusLabel">Off · Click Play</div>
                 <div class="music-now-title" id="musicNowTitle">A Melody for You</div>
               </div>
               <button class="music-mini-btn" id="musicCloseBtn" type="button" aria-label="Close playlist">
@@ -168,19 +168,19 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <div class="section-eyebrow">Amazfit Bip → Zepp → Intervals.icu</div>
+            <div class="section-eyebrow">Training Progress</div>
             <h2 class="section-title">2026–2027 Training Log</h2>
             <p class="section-desc">
-              Auto-synced daily from Intervals.icu via GitHub Actions — tracking 2026 &amp; 2027 runs on the road to Sub 3:30 Full &amp; Sub 1:30 Half.
+              Tracking 2026 &amp; 2027 runs on the road to Sub 3:30 Full &amp; Sub 1:30 Half.
             </p>
           </div>
           <span class="dive-badge" id="stravaUpdatedBadge">
-            <i class="fa-solid fa-bolt"></i> Synced · Waiting for 1st Run
+            <i class="fa-solid fa-bolt"></i> 2026–2027 Log
           </span>
         </div>
 
         <!-- Live KPI Summary -->
-        <div class="stats-strip reveal" style="margin-top: 0; margin-bottom: 1.5rem;">
+        <div class="stats-strip stats-strip-5 reveal" style="margin-top: 0; margin-bottom: 1.5rem;">
           <div class="stat-card">
             <div class="stat-number" id="stravaTotalMiles">0 mi</div>
             <div class="stat-label" id="stravaTotalKm">0 km logged</div>
@@ -197,16 +197,19 @@
             <div class="stat-number" id="stravaAvgPace">—</div>
             <div class="stat-label">Average Pace</div>
           </div>
+          <div class="stat-card">
+            <div class="stat-number" id="stravaAvgHr">—</div>
+            <div class="stat-label">Average Heart Rate</div>
+          </div>
         </div>
 
         <!-- Empty State (shown when total_runs === 0) -->
         <div class="strava-empty reveal" id="stravaEmptyState">
           <i class="fa-solid fa-person-running" style="color: var(--accent-cyan);"></i>
           <div>
-            <h3>Ready for the First Run</h3>
+            <h3>Ready for the Next Block</h3>
             <p>
-              Once your first run syncs from <strong>Amazfit Bip → Zepp → Intervals.icu</strong> and the GitHub Action runs,
-              your weekly mileage chart and recent runs will automatically appear here.
+              Monthly mileage, pace, heart rate trends, and recent runs for the 2026–2027 training cycle will appear here soon.
             </p>
           </div>
         </div>
@@ -214,8 +217,28 @@
         <!-- Populated State (shown once runs exist) -->
         <div class="strava-grid" id="stravaDashboard" style="display: none;">
           <div class="skill-panel">
-            <h3><i class="fa-solid fa-chart-column"></i> Weekly Mileage (Last 8 Weeks)</h3>
-            <div class="weekly-chart" id="stravaWeeklyChart"></div>
+            <div class="monthly-panel-head">
+              <h3><i class="fa-solid fa-chart-line"></i> Monthly Trends</h3>
+              <div class="metric-tabs" id="monthlyMetricTabs" role="group" aria-label="Select monthly chart metric">
+                <button class="metric-tab active" data-metric="miles" type="button">Mileage</button>
+                <button class="metric-tab" data-metric="pace" type="button">Avg Pace</button>
+                <button class="metric-tab" data-metric="hr" type="button">Avg HR</button>
+              </div>
+            </div>
+            <div class="monthly-chart-wrap" id="stravaMonthlyChart"></div>
+            <div class="monthly-table-wrap">
+              <table class="monthly-mini-table">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Miles</th>
+                    <th>Avg Pace</th>
+                    <th>Avg HR</th>
+                  </tr>
+                </thead>
+                <tbody id="stravaMonthlyTable"></tbody>
+              </table>
+            </div>
           </div>
           <div class="skill-panel">
             <h3><i class="fa-solid fa-person-running"></i> Recent Runs</h3>

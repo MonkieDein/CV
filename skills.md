@@ -30,6 +30,8 @@ Write-Output "PY_COMPILE_EXIT=$LASTEXITCODE"
 ```
 Expected result: `Jia-Lin:0`, empty `DupIDs:[]`, empty `Missing:[]`, and `PY_COMPILE_EXIT=0`.
 
+Also ensure no behind-the-scenes implementation text (e.g., `GitHub Actions`, `Intervals.icu`, `Zepp`, `Amazfit`, `does not allow`, `Default Off`, or developer tips) appears in visible HTML copy.
+
 ---
 
 ## Skill 2: Add a News Milestone (`index.html`)

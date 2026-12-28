@@ -2224,65 +2224,147 @@ main.page-swapping {
 
 .strava-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.25fr 0.75fr;
   gap: 1.25rem;
 }
 
-.weekly-chart {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 0.55rem;
-  align-items: end;
-  height: 190px;
-  padding-top: 1.4rem;
-}
-
-.week-bar-col {
+.monthly-panel-head {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
-  height: 100%;
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
 }
 
-.week-bar-val {
+.monthly-panel-head h3 {
+  margin-bottom: 0;
+}
+
+.metric-tabs {
+  display: inline-flex;
+  gap: 0.3rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+}
+
+.metric-tab {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
   color: var(--text-secondary);
+  transition: all var(--transition);
 }
 
-.week-bar-track {
+.metric-tab:hover {
+  color: var(--accent-cyan);
+}
+
+.metric-tab.active {
+  background: var(--accent-cyan);
+  color: #070b14;
+}
+
+[data-theme="light"] .metric-tab.active {
+  color: #ffffff;
+}
+
+.monthly-chart-wrap {
   width: 100%;
-  max-width: 34px;
-  flex: 1;
-  display: flex;
-  align-items: flex-end;
-  background: rgba(148, 163, 184, 0.1);
-  border-radius: 8px;
-  overflow: hidden;
+  margin-bottom: 1rem;
 }
 
-.week-bar-fill {
+.monthly-svg {
   width: 100%;
-  min-height: 4px;
-  border-radius: 8px;
-  background: var(--gradient-hero);
-  transition: height 0.5s ease;
+  height: 195px;
+  display: block;
+  overflow: visible;
 }
 
-.week-bar-lbl {
+.monthly-grid-line {
+  stroke: var(--border-subtle);
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+}
+
+.monthly-line-path {
+  fill: none;
+  stroke: var(--accent-cyan);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.monthly-area-path {
+  fill: url(#monthlyLineGrad);
+}
+
+.monthly-dot {
+  fill: var(--bg-primary);
+  stroke: var(--accent-cyan);
+  stroke-width: 2.5;
+  transition: r 0.2s ease;
+}
+
+.monthly-dot:hover {
+  r: 6.5;
+}
+
+.monthly-val-lbl {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-  color: var(--text-muted);
-  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--text-primary);
+  text-anchor: middle;
+}
+
+.monthly-axis-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--text-muted);
+  text-anchor: middle;
+}
+
+.monthly-table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.65rem;
+}
+
+.monthly-mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.monthly-mini-table th,
+.monthly-mini-table td {
+  padding: 0.42rem 0.55rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.monthly-mini-table th {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-cyan);
+}
+
+.monthly-mini-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .recent-runs-list {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  max-height: 225px;
+  max-height: 360px;
   overflow-y: auto;
 }
 

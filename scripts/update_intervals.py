@@ -64,9 +64,9 @@ def format_duration(seconds: int) -> str:
     return f"{mins}:{secs:02d}"
 
 
-def monday_of_week(dt: datetime) -> datetime:
-    d = dt.replace(hour=0, minute=0, second=0, microsecond=0)
-    return d - timedelta(days=d.weekday())
+def month_label(ym_key: str) -> str:
+    dt = datetime.strptime(ym_key, "%Y-%m")
+    return dt.strftime("%b %y")
 
 
 def main() -> int:
@@ -110,30 +110,53 @@ def main() -> int:
         else None
     )
 
-    # Build last 8 weeks of weekly mileage (Monday-start)
-    this_monday = monday_of_week(now_utc)
-    week_buckets = {}
-    for offset in range(7, -1, -1):
-        wk = this_monday - timedelta(days=7 * offset)
-        week_buckets[wk.strftime("%Y-%m-%d")] = {
-            "week": wk.strftime("%b %d").replace(" 0", " "),
-            "miles": 0.0,
-        }
-
+    hr_weighted_sum = 0.0
+    hr_weight_total = 0.0
     for a in runs:
-        raw_date = a.get("start_date_local") or ""
-        try:
-            dt = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
-        except ValueError:
-            continue
-        wk_key = monday_of_week(dt.replace(tzinfo=timezone.utc)).strftime("%Y-%m-%d")
-        if wk_key in week_buckets:
-            week_buckets[wk_key]["miles"] += float(a.get("distance") or 0) / METERS_PER_MILE
+        hr = a.get("average_heartrate")
+        dur = float(a.get("moving_time") or 0)
+        if hr is not None and float(hr) > 0 and dur > 0:
+            hr_weighted_sum += float(hr) * dur
+            hr_weight_total += dur
+    avg_hr = int(round(hr_weighted_sum / hr_weight_total)) if hr_weight_total > 0 else None
 
-    weekly_miles = [
-        {"week": v["week"], "miles": round(v["miles"], 1)}
-        for v in week_buckets.values()
-    ]
+    # Build monthly mileage, average pace, and average heart rate (oldest -> newest, up to 12 months)
+    month_buckets = {}
+    for a in runs:
+        raw_date = (a.get("start_date_local") or "")[:7]
+        if len(raw_date) != 7:
+            continue
+        b = month_buckets.setdefault(
+            raw_date,
+            {"meters": 0.0, "moving_sec": 0, "runs": 0, "hr_sum": 0.0, "hr_weight": 0.0},
+        )
+        dist_m = float(a.get("distance") or 0)
+        moving_s = int(a.get("moving_time") or 0)
+        hr = a.get("average_heartrate")
+        b["meters"] += dist_m
+        b["moving_sec"] += moving_s
+        b["runs"] += 1
+        if hr is not None and float(hr) > 0 and moving_s > 0:
+            b["hr_sum"] += float(hr) * moving_s
+            b["hr_weight"] += moving_s
+
+    monthly_stats = []
+    for ym in sorted(month_buckets.keys())[-12:]:
+        b = month_buckets[ym]
+        miles = b["meters"] / METERS_PER_MILE
+        pace_sec = int(round(b["moving_sec"] / miles)) if miles > 0 and b["moving_sec"] > 0 else None
+        m_hr = int(round(b["hr_sum"] / b["hr_weight"])) if b["hr_weight"] > 0 else None
+        monthly_stats.append(
+            {
+                "key": ym,
+                "month": month_label(ym),
+                "runs": b["runs"],
+                "miles": round(miles, 1),
+                "pace_sec": pace_sec,
+                "pace_mi": format_pace(pace_sec) if pace_sec else None,
+                "avg_hr": m_hr,
+            }
+        )
 
     recent_runs = []
     for a in runs[:8]:
@@ -142,6 +165,7 @@ def main() -> int:
         moving_s = int(a.get("moving_time") or 0)
         raw_date = (a.get("start_date_local") or "")[:10]
         act_id = a.get("id")
+        hr = a.get("average_heartrate")
         recent_runs.append(
             {
                 "id": act_id,
@@ -151,6 +175,7 @@ def main() -> int:
                 "miles": miles,
                 "moving_time": format_duration(moving_s),
                 "pace_mi": format_pace(moving_s / miles) if miles > 0 and moving_s > 0 else None,
+                "avg_hr": int(round(float(hr))) if hr is not None and float(hr) > 0 else None,
             }
         )
 
@@ -164,13 +189,14 @@ def main() -> int:
         "total_km": total_km,
         "longest_miles": longest_miles,
         "avg_pace_mi": avg_pace_mi,
-        "weekly_miles": weekly_miles,
+        "avg_hr": avg_hr,
+        "monthly_stats": monthly_stats,
         "recent_runs": recent_runs,
     }
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"Updated {OUTPUT_PATH}: {len(runs)} runs, {total_miles} mi")
+    print(f"Updated {OUTPUT_PATH}: {len(runs)} runs, {total_miles} mi, {len(monthly_stats)} months")
     return 0
 
 

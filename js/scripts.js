@@ -741,7 +741,7 @@ async function initScholarStats() {
   }
 }
 
-/* ---------- 14b. Auto-Updated 2027 Strava Training Dashboard ---------- */
+/* ---------- 14b. Auto-Updated 2026–2027 Running Log Dashboard ---------- */
 async function initStravaTracker() {
   const milesEl = document.getElementById('stravaTotalMiles');
   if (!milesEl) return;
@@ -750,11 +750,100 @@ async function initStravaTracker() {
   const runsEl = document.getElementById('stravaTotalRuns');
   const longestEl = document.getElementById('stravaLongestRun');
   const paceEl = document.getElementById('stravaAvgPace');
+  const hrEl = document.getElementById('stravaAvgHr');
   const badgeEl = document.getElementById('stravaUpdatedBadge');
   const emptyEl = document.getElementById('stravaEmptyState');
   const dashEl = document.getElementById('stravaDashboard');
-  const chartEl = document.getElementById('stravaWeeklyChart');
+  const chartEl = document.getElementById('stravaMonthlyChart');
+  const tableEl = document.getElementById('stravaMonthlyTable');
+  const tabsWrap = document.getElementById('monthlyMetricTabs');
   const listEl = document.getElementById('stravaRecentRuns');
+
+  function renderMonthlyLinePlot(months, metric) {
+    if (!chartEl) return;
+    const valid = months.filter(m => {
+      if (metric === 'miles') return typeof m.miles === 'number';
+      if (metric === 'pace') return typeof m.pace_sec === 'number' && m.pace_sec > 0;
+      if (metric === 'hr') return typeof m.avg_hr === 'number' && m.avg_hr > 0;
+      return false;
+    });
+
+    if (valid.length === 0) {
+      chartEl.innerHTML = '<p style="font-size:0.84rem;color:var(--text-muted);padding:1.5rem 0;text-align:center;">No data recorded for this metric yet.</p>';
+      return;
+    }
+
+    const W = 520;
+    const H = 195;
+    const padL = 34;
+    const padR = 34;
+    const padT = 28;
+    const padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const rawVals = valid.map(m => (metric === 'miles' ? m.miles : metric === 'pace' ? m.pace_sec : m.avg_hr));
+    let minV = Math.min(...rawVals);
+    let maxV = Math.max(...rawVals);
+    if (metric === 'miles') minV = 0;
+    if (maxV === minV) {
+      maxV = minV + (metric === 'miles' ? 10 : 20);
+      minV = Math.max(0, minV - (metric === 'miles' ? 0 : 20));
+    }
+
+    const color = metric === 'miles' ? 'var(--accent-cyan)' : metric === 'pace' ? 'var(--accent-purple)' : 'var(--accent-coral)';
+
+    const pts = valid.map((m, i) => {
+      const x = valid.length === 1 ? padL + plotW / 2 : padL + (i / (valid.length - 1)) * plotW;
+      const v = rawVals[i];
+      // For pace, lower seconds = faster -> plot higher on Y axis
+      const ratio = metric === 'pace'
+        ? (maxV - v) / (maxV - minV)
+        : (v - minV) / (maxV - minV);
+      const y = padT + (1 - ratio) * plotH;
+      const label = metric === 'miles'
+        ? `${m.miles} mi`
+        : metric === 'pace'
+          ? (m.pace_mi || '').replace(' /mi', '')
+          : `${m.avg_hr} bpm`;
+      const tooltip = `${m.month}: ${m.miles} mi · ${m.pace_mi || '—'} · ${m.avg_hr ? m.avg_hr + ' bpm' : '—'}`;
+      return { x, y, month: m.month, label, tooltip };
+    });
+
+    const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+    const areaD = pts.length > 1
+      ? `${lineD} L ${pts[pts.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
+      : '';
+
+    const gridLines = [0, 0.5, 1].map(f => {
+      const y = (padT + f * plotH).toFixed(1);
+      return `<line class="monthly-grid-line" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" />`;
+    }).join('');
+
+    const dotsSvg = pts.map(p => `
+      <g>
+        <title>${p.tooltip}</title>
+        <circle class="monthly-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" style="stroke:${color};" />
+        <text class="monthly-val-lbl" x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}">${p.label}</text>
+        <text class="monthly-axis-lbl" x="${p.x.toFixed(1)}" y="${(H - 8).toFixed(1)}">${p.month}</text>
+      </g>
+    `).join('');
+
+    chartEl.innerHTML = `
+      <svg class="monthly-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Monthly running ${metric} line plot">
+        <defs>
+          <linearGradient id="monthlyLineGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${color}" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="${color}" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
+        ${gridLines}
+        ${areaD ? `<path class="monthly-area-path" d="${areaD}" />` : ''}
+        ${pts.length > 1 ? `<path class="monthly-line-path" d="${lineD}" style="stroke:${color};" />` : ''}
+        ${dotsSvg}
+      </svg>
+    `;
+  }
 
   try {
     const res = await fetch('assets/data/running_2027.json', { cache: 'no-cache' });
@@ -767,11 +856,12 @@ async function initStravaTracker() {
     if (runsEl) runsEl.textContent = String(totalRuns);
     if (longestEl) longestEl.textContent = totalRuns > 0 ? `${data.longest_miles} mi` : '—';
     if (paceEl) paceEl.textContent = data.avg_pace_mi || '—';
+    if (hrEl) hrEl.textContent = data.avg_hr ? `${data.avg_hr} bpm` : '—';
 
     if (badgeEl) {
       badgeEl.innerHTML = totalRuns > 0
         ? `<i class="fa-solid fa-bolt"></i> Updated ${data.updated_at}`
-        : `<i class="fa-solid fa-bolt"></i> Synced · Waiting for 1st Run`;
+        : `<i class="fa-solid fa-bolt"></i> 2026–2027 Log`;
     }
 
     if (totalRuns === 0) {
@@ -783,22 +873,31 @@ async function initStravaTracker() {
     if (emptyEl) emptyEl.style.display = 'none';
     if (dashEl) dashEl.style.display = '';
 
-    if (chartEl && Array.isArray(data.weekly_miles)) {
-      const maxMiles = Math.max(1, ...data.weekly_miles.map(w => Number(w.miles) || 0));
-      chartEl.innerHTML = '';
-      data.weekly_miles.forEach(w => {
-        const val = Number(w.miles) || 0;
-        const pct = Math.round((val / maxMiles) * 100);
-        const col = document.createElement('div');
-        col.className = 'week-bar-col';
-        col.innerHTML = `
-          <span class="week-bar-val">${val > 0 ? val : ''}</span>
-          <div class="week-bar-track" title="${w.week}: ${val} mi">
-            <div class="week-bar-fill" style="height: ${val > 0 ? Math.max(8, pct) : 2}%;"></div>
-          </div>
-          <span class="week-bar-lbl">${w.week}</span>
+    const months = Array.isArray(data.monthly_stats) ? data.monthly_stats : [];
+    renderMonthlyLinePlot(months, 'miles');
+
+    if (tabsWrap) {
+      const tabBtns = tabsWrap.querySelectorAll('.metric-tab');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderMonthlyLinePlot(months, btn.dataset.metric);
+        });
+      });
+    }
+
+    if (tableEl) {
+      tableEl.innerHTML = '';
+      [...months].reverse().forEach(m => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${m.month}</strong></td>
+          <td>${m.miles} mi</td>
+          <td>${m.pace_mi || '—'}</td>
+          <td>${m.avg_hr ? `${m.avg_hr} bpm` : '—'}</td>
         `;
-        chartEl.appendChild(col);
+        tableEl.appendChild(tr);
       });
     }
 
@@ -810,6 +909,7 @@ async function initStravaTracker() {
         a.href = run.url || (run.id ? `https://intervals.icu/activities/${run.id}` : '#');
         a.target = '_blank';
         a.rel = 'noopener';
+        const hrPart = run.avg_hr ? ` · ${run.avg_hr} bpm` : '';
         a.innerHTML = `
           <div>
             <div class="recent-run-title"></div>
@@ -817,7 +917,7 @@ async function initStravaTracker() {
           </div>
           <div class="recent-run-metrics">
             <strong>${run.miles} mi</strong><br/>
-            <span>${run.pace_mi || ''}</span>
+            <span>${run.pace_mi || ''}${hrPart}</span>
           </div>
         `;
         a.querySelector('.recent-run-title').textContent = run.name || 'Run';
