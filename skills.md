@@ -170,3 +170,14 @@ When breaking out another hobby (like Bouldering) into its own page:
    $missing = $tracks | Where-Object { -not (Test-Path -LiteralPath "assets\music\$_.mp3") }
    Write-Output "Tracks: $($tracks.Count) | Missing: [$($missing -join ', ')]"
    ```
+
+---
+
+## Skill 10: Intervals.icu 2027 Running Auto-Sync Setup
+
+- Pipeline: **Amazfit Bip → Zepp → Intervals.icu (free) → GitHub Actions → `running.html`**.
+- Workflow: `.github/workflows/update-intervals.yml` (runs daily at 07:00 UTC + manual **Run workflow**).
+- Script: `scripts/update_intervals.py` (pure Python stdlib, writes `assets/data/running_2027.json`).
+- Required GitHub Repository Secrets (**Settings → Secrets and variables → Actions**):
+  1. `INTERVALS_ATHLETE_ID` (e.g., `i123456` from Intervals.icu → Settings → Developer Settings)
+  2. `INTERVALS_API_KEY` (generated in Intervals.icu → Settings → Developer Settings)

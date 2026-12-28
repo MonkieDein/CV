@@ -115,6 +115,7 @@
           </p>
         </div>
         <div class="quick-jump">
+          <a class="chip-link" href="#training-2027"><i class="fa-solid fa-person-running"></i> 2027 Training</a>
           <a class="chip-link" href="#race-log"><i class="fa-solid fa-stopwatch"></i> Race Table</a>
           <a class="chip-link" href="#splits"><i class="fa-solid fa-chart-line"></i> Marathon Splits</a>
           <a class="chip-link" href="#race-photos"><i class="fa-brands fa-instagram"></i> Race Photos</a>
@@ -155,6 +156,70 @@
             <span class="dive-badge" style="font-size: 0.82rem; padding: 0.45rem 0.9rem;">
               <i class="fa-solid fa-bolt"></i> Sub 1:30 Half Marathon <span style="opacity: 0.8;">(PR: 1:33:35)</span>
             </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         2027 TRAINING LOG (AUTO-SYNCED VIA INTERVALS.ICU + GITHUB ACTIONS)
+         ================================================================ -->
+    <section class="section section-alt" id="training-2027">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">Amazfit Bip → Zepp → Intervals.icu</div>
+            <h2 class="section-title">2027 Training Log</h2>
+            <p class="section-desc">
+              Auto-synced daily from Intervals.icu via GitHub Actions on the road to Sub 3:30 Full &amp; Sub 1:30 Half.
+            </p>
+          </div>
+          <span class="dive-badge" id="stravaUpdatedBadge">
+            <i class="fa-solid fa-bolt"></i> Synced · Waiting for 1st Run
+          </span>
+        </div>
+
+        <!-- Live KPI Summary -->
+        <div class="stats-strip reveal" style="margin-top: 0; margin-bottom: 1.5rem;">
+          <div class="stat-card">
+            <div class="stat-number" id="stravaTotalMiles">0 mi</div>
+            <div class="stat-label" id="stravaTotalKm">0 km logged</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="stravaTotalRuns">0</div>
+            <div class="stat-label">Runs Logged</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="stravaLongestRun">—</div>
+            <div class="stat-label">Longest Run</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="stravaAvgPace">—</div>
+            <div class="stat-label">Average Pace</div>
+          </div>
+        </div>
+
+        <!-- Empty State (shown when total_runs === 0) -->
+        <div class="strava-empty reveal" id="stravaEmptyState">
+          <i class="fa-solid fa-person-running" style="color: var(--accent-cyan);"></i>
+          <div>
+            <h3>Ready for the First Run</h3>
+            <p>
+              Once your first run syncs from <strong>Amazfit Bip → Zepp → Intervals.icu</strong> and the GitHub Action runs,
+              your weekly mileage chart and recent runs will automatically appear here.
+            </p>
+          </div>
+        </div>
+
+        <!-- Populated State (shown once runs exist) -->
+        <div class="strava-grid" id="stravaDashboard" style="display: none;">
+          <div class="skill-panel">
+            <h3><i class="fa-solid fa-chart-column"></i> Weekly Mileage (Last 8 Weeks)</h3>
+            <div class="weekly-chart" id="stravaWeeklyChart"></div>
+          </div>
+          <div class="skill-panel">
+            <h3><i class="fa-solid fa-person-running"></i> Recent Runs</h3>
+            <div class="recent-runs-list" id="stravaRecentRuns"></div>
           </div>
         </div>
       </div>

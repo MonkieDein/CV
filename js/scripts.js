@@ -27,6 +27,7 @@ function initPageWidgets() {
   initWorkToggle();
   initMonkieEasterEgg();
   initScholarStats();
+  initStravaTracker();
   initInstagramEmbeds();
 }
 
@@ -737,6 +738,94 @@ async function initScholarStats() {
     }
   } catch {
     // Gracefully keep static HTML fallback when opened directly via file://
+  }
+}
+
+/* ---------- 14b. Auto-Updated 2027 Strava Training Dashboard ---------- */
+async function initStravaTracker() {
+  const milesEl = document.getElementById('stravaTotalMiles');
+  if (!milesEl) return;
+
+  const kmEl = document.getElementById('stravaTotalKm');
+  const runsEl = document.getElementById('stravaTotalRuns');
+  const longestEl = document.getElementById('stravaLongestRun');
+  const paceEl = document.getElementById('stravaAvgPace');
+  const badgeEl = document.getElementById('stravaUpdatedBadge');
+  const emptyEl = document.getElementById('stravaEmptyState');
+  const dashEl = document.getElementById('stravaDashboard');
+  const chartEl = document.getElementById('stravaWeeklyChart');
+  const listEl = document.getElementById('stravaRecentRuns');
+
+  try {
+    const res = await fetch('assets/data/running_2027.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const data = await res.json();
+
+    const totalRuns = Number(data.total_runs) || 0;
+    milesEl.textContent = `${data.total_miles ?? 0} mi`;
+    if (kmEl) kmEl.textContent = `${data.total_km ?? 0} km logged`;
+    if (runsEl) runsEl.textContent = String(totalRuns);
+    if (longestEl) longestEl.textContent = totalRuns > 0 ? `${data.longest_miles} mi` : '—';
+    if (paceEl) paceEl.textContent = data.avg_pace_mi || '—';
+
+    if (badgeEl) {
+      badgeEl.innerHTML = totalRuns > 0
+        ? `<i class="fa-solid fa-bolt"></i> Updated ${data.updated_at}`
+        : `<i class="fa-solid fa-bolt"></i> Synced · Waiting for 1st Run`;
+    }
+
+    if (totalRuns === 0) {
+      if (emptyEl) emptyEl.style.display = '';
+      if (dashEl) dashEl.style.display = 'none';
+      return;
+    }
+
+    if (emptyEl) emptyEl.style.display = 'none';
+    if (dashEl) dashEl.style.display = '';
+
+    if (chartEl && Array.isArray(data.weekly_miles)) {
+      const maxMiles = Math.max(1, ...data.weekly_miles.map(w => Number(w.miles) || 0));
+      chartEl.innerHTML = '';
+      data.weekly_miles.forEach(w => {
+        const val = Number(w.miles) || 0;
+        const pct = Math.round((val / maxMiles) * 100);
+        const col = document.createElement('div');
+        col.className = 'week-bar-col';
+        col.innerHTML = `
+          <span class="week-bar-val">${val > 0 ? val : ''}</span>
+          <div class="week-bar-track" title="${w.week}: ${val} mi">
+            <div class="week-bar-fill" style="height: ${val > 0 ? Math.max(8, pct) : 2}%;"></div>
+          </div>
+          <span class="week-bar-lbl">${w.week}</span>
+        `;
+        chartEl.appendChild(col);
+      });
+    }
+
+    if (listEl && Array.isArray(data.recent_runs)) {
+      listEl.innerHTML = '';
+      data.recent_runs.forEach(run => {
+        const a = document.createElement('a');
+        a.className = 'recent-run-row';
+        a.href = run.url || (run.id ? `https://intervals.icu/activities/${run.id}` : '#');
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.innerHTML = `
+          <div>
+            <div class="recent-run-title"></div>
+            <div class="recent-run-date">${run.date || ''} · ${run.moving_time || ''}</div>
+          </div>
+          <div class="recent-run-metrics">
+            <strong>${run.miles} mi</strong><br/>
+            <span>${run.pace_mi || ''}</span>
+          </div>
+        `;
+        a.querySelector('.recent-run-title').textContent = run.name || 'Run';
+        listEl.appendChild(a);
+      });
+    }
+  } catch {
+    // Keep clean default state when opened offline via file://
   }
 }
 

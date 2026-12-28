@@ -1,0 +1,40 @@
+name: Update 2027 Running Log (Intervals.icu)
+
+on:
+  schedule:
+    # Runs daily at 07:00 UTC
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-running-log:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch 2027 running stats from Intervals.icu
+        env:
+          INTERVALS_ATHLETE_ID: ${{ secrets.INTERVALS_ATHLETE_ID }}
+          INTERVALS_API_KEY: ${{ secrets.INTERVALS_API_KEY }}
+        run: python scripts/update_intervals.py
+
+      - name: Commit updated running_2027.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/running_2027.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update 2027 running stats from Intervals.icu"
+            git push
+          else
+            echo "No running log changes to commit."
+          fi

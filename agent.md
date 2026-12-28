@@ -47,11 +47,14 @@ Follow these preferences whenever making edits — they reflect explicit owner d
 | `css/styles.css` | Single shared stylesheet. Dark-first CSS variables (`:root`) + `[data-theme="light"]` overrides, responsive breakpoints (`980px`, `780px`, `640px`, `480px`), `:focus-visible` outlines, and `prefers-reduced-motion` support. |
 | `js/scripts.js` | Single shared script loaded on every page. Every widget initializer checks for its target DOM element and safely no-ops on pages where that widget isn't present. |
 | `assets/data/scholar.json` | Cached Google Scholar metrics (`citations`, `h_index`, `i10_index`, `updated_at`) fetched by `initScholarStats()` in `js/scripts.js`. |
+| `assets/data/running_2027.json` | Cached 2027 running log (totals, weekly mileage, recent runs) synced from Intervals.icu and rendered on `running.html`. |
 | `assets/documents/` | Local PDFs (CV, UNH diplomas, NeurIPS/AISTATS/RLDM posters, class project reports/slides, DYF proposal). |
 | `assets/img/` | Profile photos (`profile.jpg`, `Pic.jpg`) and favicon (`icon.png`). |
 | `assets/music/` | 16 uniquely named complete ambient `.mp3` tracks (~66 MB total; `.wav` files and abruptly cut-off tracks are avoided) powered by the header music player (`initMusicPlayer()` in `js/scripts.js`, defaulted **OFF**). |
 | `scripts/update_scholar.py` | Python script using `scholarly` to refresh `assets/data/scholar.json` for Scholar ID `ygX6pZ0AAAAJ`. |
+| `scripts/update_intervals.py` | Zero-dependency Python script that refreshes `assets/data/running_2027.json` from the free Intervals.icu API using `INTERVALS_ATHLETE_ID` and `INTERVALS_API_KEY` secrets. |
 | `.github/workflows/update-scholar.yml` | Weekly GitHub Actions job (Sundays 06:00 UTC + manual `workflow_dispatch`) that runs `scripts/update_scholar.py` and commits updates to `main`. |
+| `.github/workflows/update-intervals.yml` | Daily GitHub Actions job (07:00 UTC + manual `workflow_dispatch`) that runs `scripts/update_intervals.py` and commits updates to `main`. |
 | `template/` | Legacy StartBootstrap zip archives (leave untouched). |
 
 ---
