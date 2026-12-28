@@ -1,21 +1,21 @@
 {
-  "cycle": "2027 Training Cycle",
+  "cycle": "2026\u20132027 Training Log",
   "source": "Intervals.icu",
-  "since": "2026-12-28",
+  "since": "2026-01-01",
   "updated_at": "2026-12-28",
-  "total_runs": 0,
-  "total_miles": 0.0,
-  "total_km": 0.0,
-  "longest_miles": 0.0,
-  "avg_pace_mi": null,
+  "total_runs": 37,
+  "total_miles": 189.1,
+  "total_km": 304.3,
+  "longest_miles": 26.6,
+  "avg_pace_mi": "9:10 /mi",
   "weekly_miles": [
     {
       "week": "Nov 9",
-      "miles": 0.0
+      "miles": 10.4
     },
     {
       "week": "Nov 16",
-      "miles": 0.0
+      "miles": 6.5
     },
     {
       "week": "Nov 23",
@@ -23,7 +23,7 @@
     },
     {
       "week": "Nov 30",
-      "miles": 0.0
+      "miles": 0.6
     },
     {
       "week": "Dec 7",
@@ -42,5 +42,78 @@
       "miles": 0.0
     }
   ],
-  "recent_runs": []
+  "recent_runs": [
+    {
+      "id": "i229144157",
+      "url": "https://intervals.icu/activities/i229144157",
+      "name": "Evening Virtual Run",
+      "date": "2026-12-01",
+      "miles": 0.64,
+      "moving_time": "7:43",
+      "pace_mi": "12:03 /mi"
+    },
+    {
+      "id": "i229145390",
+      "url": "https://intervals.icu/activities/i229145390",
+      "name": "Afternoon Run",
+      "date": "2026-11-22",
+      "miles": 6.52,
+      "moving_time": "59:14",
+      "pace_mi": "9:05 /mi"
+    },
+    {
+      "id": "i229145373",
+      "url": "https://intervals.icu/activities/i229145373",
+      "name": "Afternoon Run",
+      "date": "2026-11-11",
+      "miles": 0.27,
+      "moving_time": "1:48",
+      "pace_mi": "6:40 /mi"
+    },
+    {
+      "id": "i229145357",
+      "url": "https://intervals.icu/activities/i229145357",
+      "name": "Afternoon Run",
+      "date": "2026-11-11",
+      "miles": 1.88,
+      "moving_time": "14:10",
+      "pace_mi": "7:32 /mi"
+    },
+    {
+      "id": "i229145337",
+      "url": "https://intervals.icu/activities/i229145337",
+      "name": "Afternoon Run",
+      "date": "2026-11-11",
+      "miles": 1.94,
+      "moving_time": "16:14",
+      "pace_mi": "8:22 /mi"
+    },
+    {
+      "id": "i229145309",
+      "url": "https://intervals.icu/activities/i229145309",
+      "name": "Afternoon Run",
+      "date": "2026-11-11",
+      "miles": 6.27,
+      "moving_time": "57:17",
+      "pace_mi": "9:08 /mi"
+    },
+    {
+      "id": "i229145289",
+      "url": "https://intervals.icu/activities/i229145289",
+      "name": "Night Run",
+      "date": "2026-11-07",
+      "miles": 4.36,
+      "moving_time": "37:08",
+      "pace_mi": "8:31 /mi"
+    },
+    {
+      "id": "i229145251",
+      "url": "https://intervals.icu/activities/i229145251",
+      "name": "Morning Run",
+      "date": "2026-11-01",
+      "miles": 6.85,
+      "moving_time": "59:23",
+      "pace_mi": "8:40 /mi"
+    }
+  ]
 }
