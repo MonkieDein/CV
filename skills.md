@@ -2,6 +2,8 @@
 
 Step-by-step recipes for the most common updates to **Jia Lin Hau (Monkie)**'s GitHub Pages portfolio. Read `agent.md` first for core rules and architecture.
 
+> **Auto-Discoverable Antigravity Skill:** For quick logging by pasting links + keywords (`"Diving Log"`, `"Full Marathon Race"`, `"Bouldering send"`, etc.), see `.agents/skills/log-hobby-update/SKILL.md`.
+
 ---
 
 ## Skill 1: Local Preview & Automated Site Verification
