@@ -84,6 +84,10 @@ Follow these preferences whenever making edits — they reflect explicit owner d
    - Instagram `/stories/highlights/<id>/` **cannot** be embedded — link out directly with a banner or button.
    - If Instagram photos ever stop rendering (e.g., if the account becomes private), drop exported images into `assets/img/diving/` or `assets/img/running/` and swap to local `<img>` cards.
 5. **Scroll-Reveal Trap on Dynamic Content**: Elements with `.reveal` start at `opacity: 0` until observed by `IntersectionObserver`. If an element starts hidden (`display: none`) and is later revealed by JS (like pre-2025 News items), make sure JS adds `.visible` when showing it — or omit `.reveal` on hidden containers (as done inside `#earlierWork`).
+6. **Seamless Soft Navigation (PJAX)**: `initSoftNavigation()` in `js/scripts.js` intercepts internal `.html` clicks over HTTP/HTTPS, fetches the target page, swaps only `<main>`, updates `document.title` and `.nav-link.active`, and leaves `<header>` + the running `Audio` player untouched so background music plays with **zero stutter**.
+   - **Rule for new page widgets:** Any timer, `requestAnimationFrame`, `IntersectionObserver`, or `window` event listener created inside `initPageWidgets()` **must** register a teardown callback via `registerPageCleanup(() => ...)` so leaving the page cleans it up cleanly.
+   - **Rule for new hobby subpages:** Add any new hobby subpage filename to `resolveActiveNavFile()` in `initSoftNavigation()` so the `Hobby` navbar link stays highlighted during soft navigation.
+   - Gracefully falls back to standard browser navigation when opened offline via `file://`.
 6. **Multi-Match Edits in HTML**: Repeated closing tags (`</div>\n</section>`) or repeated card tags (`<article class="pub-card reveal" data-venue="aistats">`) appear multiple times in a file. Always include unique surrounding lines in edit targets and inspect the replacement count.
 7. **Keep Counts & Links Synced Across Pages**:
    - Adding a publication → update `research.html` (`All (N)` button), `index.html` (`News` + stat card if threshold changes).

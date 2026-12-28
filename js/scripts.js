@@ -2,9 +2,20 @@
    Jia Lin Hau (Monkie) — Interactive Portfolio Scripts
    ========================================================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
-  initThemeToggle();
-  initNavigation();
+let pageCleanups = [];
+
+function registerPageCleanup(fn) {
+  pageCleanups.push(fn);
+}
+
+function runPageCleanups() {
+  pageCleanups.forEach(fn => {
+    try { fn(); } catch { /* ignore */ }
+  });
+  pageCleanups = [];
+}
+
+function initPageWidgets() {
   initScrollReveal();
   initHeroCanvas();
   initTypingEffect();
@@ -14,10 +25,21 @@ document.addEventListener('DOMContentLoaded', () => {
   initBoulderingWidget();
   initFilters();
   initWorkToggle();
-  initPDFModal();
   initMonkieEasterEgg();
   initScholarStats();
+  initInstagramEmbeds();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Persistent shell initializers (run once across soft page navigations)
+  initThemeToggle();
+  initNavigation();
+  initPDFModal();
   initMusicPlayer();
+  initSoftNavigation();
+
+  // Page-specific widgets inside <main>
+  initPageWidgets();
 });
 
 /* ---------- Toast Helper ---------- */
@@ -104,6 +126,7 @@ function initScrollReveal() {
   );
 
   items.forEach(el => observer.observe(el));
+  registerPageCleanup(() => observer.disconnect());
 }
 
 /* ---------- 4. Interactive Hero Particle Network Canvas ---------- */
@@ -114,6 +137,8 @@ function initHeroCanvas() {
   let width = 0;
   let height = 0;
   let nodes = [];
+  let rafId = null;
+  let stopped = false;
   const mouse = { x: -9999, y: -9999 };
 
   function resize() {
@@ -144,6 +169,7 @@ function initHeroCanvas() {
   });
 
   function draw() {
+    if (stopped) return;
     ctx.clearRect(0, 0, width, height);
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     const nodeColor = isLight ? 'rgba(2, 132, 199, 0.45)' : 'rgba(34, 211, 238, 0.55)';
@@ -186,10 +212,16 @@ function initHeroCanvas() {
       }
     }
 
-    requestAnimationFrame(draw);
+    rafId = requestAnimationFrame(draw);
   }
 
   draw();
+
+  registerPageCleanup(() => {
+    stopped = true;
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    window.removeEventListener('resize', resize);
+  });
 }
 
 /* ---------- 5. Hero Typing Effect ---------- */
@@ -208,6 +240,7 @@ function initTypingEffect() {
   let pIdx = 0;
   let cIdx = 0;
   let deleting = false;
+  let timerId = null;
 
   function tick() {
     const current = phrases[pIdx];
@@ -216,24 +249,25 @@ function initTypingEffect() {
       cIdx++;
       if (cIdx === current.length) {
         deleting = true;
-        setTimeout(tick, 1800);
+        timerId = setTimeout(tick, 1800);
         return;
       }
-      setTimeout(tick, 45);
+      timerId = setTimeout(tick, 45);
     } else {
       el.textContent = current.slice(0, cIdx - 1);
       cIdx--;
       if (cIdx === 0) {
         deleting = false;
         pIdx = (pIdx + 1) % phrases.length;
-        setTimeout(tick, 320);
+        timerId = setTimeout(tick, 320);
         return;
       }
-      setTimeout(tick, 24);
+      timerId = setTimeout(tick, 24);
     }
   }
 
   tick();
+  registerPageCleanup(() => clearTimeout(timerId));
 }
 
 /* ---------- 6. Interactive Risk-Averse RL Gridworld Sandbox ---------- */
@@ -337,6 +371,7 @@ function initRLSandbox() {
 
   updateCaption();
   renderGrid(START, []);
+  registerPageCleanup(() => clearInterval(animTimer));
 }
 
 /* ---------- 7. Hobby Widget 1: Scuba Depth Simulator ---------- */
@@ -593,8 +628,40 @@ function initWorkToggle() {
 }
 
 /* ---------- 12. PDF Preview Modal ---------- */
+function ensurePDFModal() {
+  let modal = document.getElementById('pdfModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'modal-backdrop';
+    modal.id = 'pdfModal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'pdfModalTitle');
+    modal.innerHTML = `
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div class="modal-title" id="pdfModalTitle">Document Preview</div>
+          <div class="modal-actions">
+            <a class="chip-link" id="pdfModalDownload" href="#" target="_blank" rel="noopener">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in New Tab
+            </a>
+            <button class="icon-btn" id="pdfModalClose" aria-label="Close document preview" type="button">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <iframe id="pdfModalFrame" title="PDF Preview"></iframe>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+  }
+  return modal;
+}
+
 function initPDFModal() {
-  const modal = document.getElementById('pdfModal');
+  const modal = ensurePDFModal();
   const closeBtn = document.getElementById('pdfModalClose');
   const frame = document.getElementById('pdfModalFrame');
 
@@ -942,4 +1009,163 @@ function initMusicPlayer() {
   } else {
     updateUI();
   }
+}
+
+/* ---------- 16. Instagram Embeds Loader (Works after Soft Page Swaps) ---------- */
+function initInstagramEmbeds() {
+  if (!document.querySelector('main .instagram-media')) return;
+  if (window.instgrm && window.instgrm.Embeds) {
+    window.instgrm.Embeds.process();
+    return;
+  }
+  if (!document.querySelector('script[src*="instagram.com/embed.js"]')) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.instagram.com/embed.js';
+    document.body.appendChild(script);
+  }
+}
+
+/* ---------- 17. Seamless Soft Page Navigation (PJAX — Zero Music Stutter) ---------- */
+function initSoftNavigation() {
+  // Browsers block fetch() on file:// URLs; gracefully keep native navigation offline
+  if (window.location.protocol === 'file:' || !window.history?.pushState) return;
+
+  const pageCache = new Map();
+  let navToken = 0;
+  let lastPathname = window.location.pathname;
+
+  function resolveActiveNavFile(pathname) {
+    const last = pathname.split('/').pop() || 'index.html';
+    if (last === '' || last === 'index.html') return 'index.html';
+    if (last === 'diving.html' || last === 'running.html') return 'hobby.html';
+    return last;
+  }
+
+  function updateActiveNav(pathname) {
+    const activeFile = resolveActiveNavFile(pathname);
+    document.querySelectorAll('.nav-link').forEach(link => {
+      const href = (link.getAttribute('href') || '').split('#')[0];
+      link.classList.toggle('active', href === activeFile);
+    });
+  }
+
+  async function fetchPageHTML(urlStr) {
+    if (pageCache.has(urlStr)) return pageCache.get(urlStr);
+    const res = await fetch(urlStr, { credentials: 'same-origin' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const html = await res.text();
+    pageCache.set(urlStr, html);
+    return html;
+  }
+
+  async function navigateTo(targetUrl, pushHistory = true) {
+    const url = new URL(targetUrl, window.location.href);
+    const cacheKey = `${url.origin}${url.pathname}${url.search}`;
+    const mainEl = document.querySelector('main');
+    if (!mainEl) {
+      window.location.href = url.href;
+      return;
+    }
+
+    const myToken = ++navToken;
+    mainEl.classList.add('page-swapping');
+
+    try {
+      const html = await fetchPageHTML(cacheKey);
+      if (myToken !== navToken) return; // A newer navigation superseded this one
+
+      const parser = new DOMParser();
+      const nextDoc = parser.parseFromString(html, 'text/html');
+      const nextMain = nextDoc.querySelector('main');
+      if (!nextMain) throw new Error('Missing <main> element');
+
+      // Clean up old page timers / observers / canvas loop before replacing DOM
+      runPageCleanups();
+
+      mainEl.innerHTML = nextMain.innerHTML;
+      if (nextDoc.title) document.title = nextDoc.title;
+
+      const nextDesc = nextDoc.querySelector('meta[name="description"]')?.getAttribute('content');
+      const curDesc = document.querySelector('meta[name="description"]');
+      if (nextDesc && curDesc) curDesc.setAttribute('content', nextDesc);
+
+      if (pushHistory) {
+        history.pushState({ url: url.href }, '', url.href);
+      }
+      lastPathname = url.pathname;
+
+      updateActiveNav(url.pathname);
+      document.getElementById('navLinks')?.classList.remove('open');
+
+      // Re-initialize widgets on the newly swapped <main>
+      initPageWidgets();
+
+      // Scroll to hash target or top of page
+      if (url.hash) {
+        const targetEl = document.querySelector(url.hash);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      const progressBar = document.getElementById('scrollProgress');
+      if (progressBar && !url.hash) progressBar.style.width = '0%';
+    } catch {
+      window.location.href = url.href;
+      return;
+    } finally {
+      if (myToken === navToken) {
+        requestAnimationFrame(() => mainEl.classList.remove('page-swapping'));
+      }
+    }
+  }
+
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return;
+    }
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    if (link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+
+    const rawHref = link.getAttribute('href');
+    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) {
+      return;
+    }
+
+    let url;
+    try {
+      url = new URL(link.href, window.location.href);
+    } catch {
+      return;
+    }
+
+    if (url.origin !== window.location.origin) return;
+
+    // Only intercept HTML page navigations (not PDFs or binary assets)
+    const path = url.pathname;
+    const isHtmlPage = path.endsWith('/') || path.endsWith('.html');
+    if (!isHtmlPage) return;
+
+    // Same page with hash -> let native anchor scrolling handle it
+    if (url.pathname === window.location.pathname && url.search === window.location.search) {
+      if (url.hash) return;
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    e.preventDefault();
+    navigateTo(url.href, true);
+  });
+
+  window.addEventListener('popstate', () => {
+    if (window.location.pathname === lastPathname) return;
+    navigateTo(window.location.href, false);
+  });
 }
