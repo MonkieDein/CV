@@ -8,38 +8,79 @@
   "total_km": 304.3,
   "longest_miles": 26.6,
   "avg_pace_mi": "9:10 /mi",
-  "weekly_miles": [
+  "avg_hr": 171,
+  "monthly_stats": [
     {
-      "week": "Nov 9",
-      "miles": 10.4
+      "key": "2026-04",
+      "month": "Apr 26",
+      "runs": 2,
+      "miles": 11.4,
+      "pace_sec": 544,
+      "pace_mi": "9:04 /mi",
+      "avg_hr": 169
     },
     {
-      "week": "Nov 16",
-      "miles": 6.5
+      "key": "2026-05",
+      "month": "May 26",
+      "runs": 4,
+      "miles": 14.3,
+      "pace_sec": 529,
+      "pace_mi": "8:49 /mi",
+      "avg_hr": 174
     },
     {
-      "week": "Nov 23",
-      "miles": 0.0
+      "key": "2026-07",
+      "month": "Jul 26",
+      "runs": 6,
+      "miles": 16.1,
+      "pace_sec": 662,
+      "pace_mi": "11:02 /mi",
+      "avg_hr": 166
     },
     {
-      "week": "Nov 30",
-      "miles": 0.6
+      "key": "2026-08",
+      "month": "Aug 26",
+      "runs": 1,
+      "miles": 10.1,
+      "pace_sec": 604,
+      "pace_mi": "10:04 /mi",
+      "avg_hr": 181
     },
     {
-      "week": "Dec 7",
-      "miles": 0.0
+      "key": "2026-09",
+      "month": "Sep 26",
+      "runs": 9,
+      "miles": 64.3,
+      "pace_sec": 548,
+      "pace_mi": "9:08 /mi",
+      "avg_hr": 171
     },
     {
-      "week": "Dec 14",
-      "miles": 0.0
+      "key": "2026-10",
+      "month": "Oct 26",
+      "runs": 7,
+      "miles": 44.2,
+      "pace_sec": 524,
+      "pace_mi": "8:44 /mi",
+      "avg_hr": 168
     },
     {
-      "week": "Dec 21",
-      "miles": 0.0
+      "key": "2026-11",
+      "month": "Nov 26",
+      "runs": 7,
+      "miles": 28.1,
+      "pace_sec": 524,
+      "pace_mi": "8:44 /mi",
+      "avg_hr": 174
     },
     {
-      "week": "Dec 28",
-      "miles": 0.0
+      "key": "2026-12",
+      "month": "Dec 26",
+      "runs": 1,
+      "miles": 0.6,
+      "pace_sec": 721,
+      "pace_mi": "12:01 /mi",
+      "avg_hr": 154
     }
   ],
   "recent_runs": [
@@ -50,7 +91,8 @@
       "date": "2026-12-01",
       "miles": 0.64,
       "moving_time": "7:43",
-      "pace_mi": "12:03 /mi"
+      "pace_mi": "12:03 /mi",
+      "avg_hr": 154
     },
     {
       "id": "i229145390",
@@ -59,7 +101,8 @@
       "date": "2026-11-22",
       "miles": 6.52,
       "moving_time": "59:14",
-      "pace_mi": "9:05 /mi"
+      "pace_mi": "9:05 /mi",
+      "avg_hr": 177
     },
     {
       "id": "i229145373",
@@ -68,7 +111,8 @@
       "date": "2026-11-11",
       "miles": 0.27,
       "moving_time": "1:48",
-      "pace_mi": "6:40 /mi"
+      "pace_mi": "6:40 /mi",
+      "avg_hr": 137
     },
     {
       "id": "i229145357",
@@ -77,7 +121,8 @@
       "date": "2026-11-11",
       "miles": 1.88,
       "moving_time": "14:10",
-      "pace_mi": "7:32 /mi"
+      "pace_mi": "7:32 /mi",
+      "avg_hr": 158
     },
     {
       "id": "i229145337",
@@ -86,7 +131,8 @@
       "date": "2026-11-11",
       "miles": 1.94,
       "moving_time": "16:14",
-      "pace_mi": "8:22 /mi"
+      "pace_mi": "8:22 /mi",
+      "avg_hr": 170
     },
     {
       "id": "i229145309",
@@ -95,7 +141,8 @@
       "date": "2026-11-11",
       "miles": 6.27,
       "moving_time": "57:17",
-      "pace_mi": "9:08 /mi"
+      "pace_mi": "9:08 /mi",
+      "avg_hr": 169
     },
     {
       "id": "i229145289",
@@ -104,7 +151,8 @@
       "date": "2026-11-07",
       "miles": 4.36,
       "moving_time": "37:08",
-      "pace_mi": "8:31 /mi"
+      "pace_mi": "8:31 /mi",
+      "avg_hr": 175
     },
     {
       "id": "i229145251",
@@ -113,7 +161,8 @@
       "date": "2026-11-01",
       "miles": 6.85,
       "moving_time": "59:23",
-      "pace_mi": "8:40 /mi"
+      "pace_mi": "8:40 /mi",
+      "avg_hr": 182
     }
   ]
 }
