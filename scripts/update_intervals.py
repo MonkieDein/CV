@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import urllib.error
 import urllib.request
 
 OUTPUT_PATH = Path("assets/data/running_2027.json")
@@ -16,21 +17,37 @@ RUN_TYPES = {"Run", "TrailRun", "VirtualRun"}
 
 
 def fetch_activities(athlete_id: str, api_key: str, oldest: str, newest: str) -> list:
-    url = (
-        f"https://intervals.icu/api/v1/athlete/{athlete_id}/activities"
-        f"?oldest={oldest}&newest={newest}"
-    )
     token = base64.b64encode(f"API_KEY:{api_key}".encode("utf-8")).decode("ascii")
-    req = urllib.request.Request(
-        url,
-        headers={
-            "Authorization": f"Basic {token}",
-            "Accept": "application/json",
-        },
-        method="GET",
-    )
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    candidates = [athlete_id] if athlete_id else ["0"]
+    if "0" not in candidates:
+        candidates.append("0")
+
+    last_err = None
+    for aid in candidates:
+        url = (
+            f"https://intervals.icu/api/v1/athlete/{aid}/activities"
+            f"?oldest={oldest}&newest={newest}"
+        )
+        req = urllib.request.Request(
+            url,
+            headers={
+                "Authorization": f"Basic {token}",
+                "Accept": "application/json",
+                "User-Agent": "Mozilla/5.0 (compatible; MonkieCV-RunningSync/1.0)",
+            },
+            method="GET",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="replace")[:300]
+            last_err = f"HTTP {exc.code} for athlete '{aid}': {body}"
+            if exc.code in (403, 404) and aid != "0":
+                print(f"{last_err} — retrying with athlete '0'...", file=sys.stderr)
+                continue
+            raise RuntimeError(last_err) from exc
+    raise RuntimeError(last_err or "Failed to fetch activities")
 
 
 def format_pace(seconds_per_mile: float) -> str:
@@ -53,13 +70,12 @@ def monday_of_week(dt: datetime) -> datetime:
 
 
 def main() -> int:
-    athlete_id = os.environ.get("INTERVALS_ATHLETE_ID", "").strip()
+    athlete_id = os.environ.get("INTERVALS_ATHLETE_ID", "").strip() or "0"
     api_key = os.environ.get("INTERVALS_API_KEY", "").strip()
 
-    if not (athlete_id and api_key):
+    if not api_key:
         print(
-            "Intervals.icu secrets (INTERVALS_ATHLETE_ID, INTERVALS_API_KEY) "
-            "are not set; keeping existing running_2027.json.",
+            "INTERVALS_API_KEY secret is not set; keeping existing running_2027.json.",
             file=sys.stderr,
         )
         return 0
