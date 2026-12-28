@@ -30,6 +30,7 @@ Follow these preferences whenever making edits — they reflect explicit owner d
    - PADI Advanced Open Water Diver (2013)
    - PADI Open Water Diver (2012)
 9. **Running Goals (2027)**: Sub 3:30 Full Marathon & Sub 1:30 Half Marathon (displayed on `running.html`).
+10. **Header Music Player**: Present in `.nav-actions` on every HTML page, **defaulted to OFF** (never autoplays on first visit). Keep only compressed `.mp3` tracks in `assets/music/` with unique names (no `(1)`/`(2)` suffixes or large `.wav` files).
 
 ---
 
@@ -48,6 +49,7 @@ Follow these preferences whenever making edits — they reflect explicit owner d
 | `assets/data/scholar.json` | Cached Google Scholar metrics (`citations`, `h_index`, `i10_index`, `updated_at`) fetched by `initScholarStats()` in `js/scripts.js`. |
 | `assets/documents/` | Local PDFs (CV, UNH diplomas, NeurIPS/AISTATS/RLDM posters, class project reports/slides, DYF proposal). |
 | `assets/img/` | Profile photos (`profile.jpg`, `Pic.jpg`) and favicon (`icon.png`). |
+| `assets/music/` | 20 uniquely named ambient `.mp3` tracks (~88 MB total; `.wav` files are avoided to stay well under GitHub Pages' 1 GB limit) powered by the header music player (`initMusicPlayer()` in `js/scripts.js`, defaulted **OFF**). |
 | `scripts/update_scholar.py` | Python script using `scholarly` to refresh `assets/data/scholar.json` for Scholar ID `ygX6pZ0AAAAJ`. |
 | `.github/workflows/update-scholar.yml` | Weekly GitHub Actions job (Sundays 06:00 UTC + manual `workflow_dispatch`) that runs `scripts/update_scholar.py` and commits updates to `main`. |
 | `template/` | Legacy StartBootstrap zip archives (leave untouched). |

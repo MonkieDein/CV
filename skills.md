@@ -154,3 +154,19 @@ When breaking out another hobby (like Bouldering) into its own page:
    ```
    Or edit `assets/data/scholar.json` directly with the latest `citations`, `h_index`, `i10_index`, and `updated_at`.
 2. Optionally sync the static HTML fallback numbers in `index.html` (`#scholarPillCount`, `#scholarCitations`, `#scholarSubLabel`) so `file://` offline previews show the latest number too.
+
+---
+
+## Skill 9: Add or Update Music Tracks (`assets/music/`)
+
+1. Always use compressed `.mp3` files (never raw `.wav` files, which quickly push the repo past GitHub Pages' 1 GB limit).
+2. Give every file in `assets/music/` a unique, clean title (no `(1)` / `(2)` duplicate suffixes), e.g., `Midnight Courtyard Bells.mp3`.
+3. Add or update the track name (without `.mp3`) in the `TRACKS` array inside `initMusicPlayer()` in `js/scripts.js`.
+4. Verify every entry in `TRACKS` matches an exact file in `assets/music/` (case-sensitive on GitHub Pages Linux servers!):
+   ```powershell
+   $js = Get-Content -Raw js\scripts.js
+   $block = [regex]::Match($js, 'const TRACKS = \[(.*?)\];', 'Singleline').Groups[1].Value
+   $tracks = [regex]::Matches($block, "'([^']+)'") | ForEach-Object { $_.Groups[1].Value }
+   $missing = $tracks | Where-Object { -not (Test-Path -LiteralPath "assets\music\$_.mp3") }
+   Write-Output "Tracks: $($tracks.Count) | Missing: [$($missing -join ', ')]"
+   ```
