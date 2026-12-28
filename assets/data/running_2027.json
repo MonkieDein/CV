@@ -1,12 +1,46 @@
 {
   "cycle": "2027 Training Cycle",
+  "source": "Intervals.icu",
   "since": "2026-12-28",
   "updated_at": "2026-12-28",
   "total_runs": 0,
-  "total_miles": 0,
-  "total_km": 0,
-  "longest_miles": 0,
+  "total_miles": 0.0,
+  "total_km": 0.0,
+  "longest_miles": 0.0,
   "avg_pace_mi": null,
-  "weekly_miles": [],
+  "weekly_miles": [
+    {
+      "week": "Nov 9",
+      "miles": 0.0
+    },
+    {
+      "week": "Nov 16",
+      "miles": 0.0
+    },
+    {
+      "week": "Nov 23",
+      "miles": 0.0
+    },
+    {
+      "week": "Nov 30",
+      "miles": 0.0
+    },
+    {
+      "week": "Dec 7",
+      "miles": 0.0
+    },
+    {
+      "week": "Dec 14",
+      "miles": 0.0
+    },
+    {
+      "week": "Dec 21",
+      "miles": 0.0
+    },
+    {
+      "week": "Dec 28",
+      "miles": 0.0
+    }
+  ],
   "recent_runs": []
 }
