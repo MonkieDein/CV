@@ -1,56 +1,673 @@
-/*!
-* Start Bootstrap - Resume v7.0.5 (https://startbootstrap.com/theme/resume)
-* Copyright 2013-2022 Start Bootstrap
-* Licensed under MIT (https://github.com/StartBootstrap/startbootstrap-resume/blob/master/LICENSE)
-*/
-//
-// Scripts
-// 
+/* ==========================================================================
+   Jia Lin Hau (Monkie) — Interactive Portfolio Scripts
+   ========================================================================== */
 
-window.addEventListener('DOMContentLoaded', event => {
-
-    // Activate Bootstrap scrollspy on the main nav element
-    const sideNav = document.body.querySelector('#sideNav');
-    if (sideNav) {
-        new bootstrap.ScrollSpy(document.body, {
-            target: '#sideNav',
-            offset: 74,
-        });
-    };
-
-    // Collapse responsive navbar when toggler is visible
-    const navbarToggler = document.body.querySelector('.navbar-toggler');
-    const responsiveNavItems = [].slice.call(
-        document.querySelectorAll('#navbarResponsive .nav-link')
-    );
-    responsiveNavItems.map(function (responsiveNavItem) {
-        responsiveNavItem.addEventListener('click', () => {
-            if (window.getComputedStyle(navbarToggler).display !== 'none') {
-                navbarToggler.click();
-            }
-        });
-    });
-
+document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
+  initNavigation();
+  initScrollReveal();
+  initHeroCanvas();
+  initTypingEffect();
+  initRLSandbox();
+  initScubaWidget();
+  initRunningWidget();
+  initBoulderingWidget();
+  initFilters();
+  initWorkToggle();
+  initPDFModal();
+  initMonkieEasterEgg();
+  initScholarStats();
 });
 
-function togglePDF(containerId, pdfLink, documentStr) {
-  var container = document.getElementById(containerId);
-  var viewer = container.querySelector("embed");
-  var link = container.previousElementSibling;
-  
-  if (container.style.display === "none") {
-    viewer.src = pdfLink;
-    container.style.display = "block";
-    link.innerHTML = "Close "+documentStr;
-  } else {
-    viewer.src = "";
-    container.style.display = "none";
-    link.innerHTML = "View "+documentStr;
-  }
-}
-  
-function openURL(url) {
-    // Open the URL in a new tab
-    window.open(url, '_blank');
+/* ---------- Toast Helper ---------- */
+let toastTimer;
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3600);
 }
 
+/* ---------- 1. Dark / Light Theme Toggle ---------- */
+function initThemeToggle() {
+  const html = document.documentElement;
+  const toggleBtn = document.getElementById('themeToggle');
+  const icon = document.getElementById('themeIcon');
+
+  const saved = localStorage.getItem('monkie-theme');
+  if (saved === 'light' || saved === 'dark') {
+    html.setAttribute('data-theme', saved);
+  }
+
+  function syncIcon() {
+    const isDark = html.getAttribute('data-theme') !== 'light';
+    icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+  }
+  syncIcon();
+
+  toggleBtn?.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('monkie-theme', next);
+    syncIcon();
+  });
+}
+
+/* ---------- 2. Navigation, Scroll Progress & Active Links ---------- */
+function initNavigation() {
+  const navbar = document.getElementById('navbar');
+  const progressBar = document.getElementById('scrollProgress');
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const navLinksWrap = document.getElementById('navLinks');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  mobileBtn?.addEventListener('click', () => {
+    navLinksWrap?.classList.toggle('open');
+  });
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      navLinksWrap?.classList.remove('open');
+    });
+  });
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    if (progressBar) progressBar.style.width = `${pct}%`;
+    navbar?.classList.toggle('scrolled', scrollTop > 20);
+  }, { passive: true });
+}
+
+/* ---------- 3. Scroll Reveal ---------- */
+function initScrollReveal() {
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(el => el.classList.add('visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  items.forEach(el => observer.observe(el));
+}
+
+/* ---------- 4. Interactive Hero Particle Network Canvas ---------- */
+function initHeroCanvas() {
+  const canvas = document.getElementById('hero-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let width = 0;
+  let height = 0;
+  let nodes = [];
+  const mouse = { x: -9999, y: -9999 };
+
+  function resize() {
+    width = canvas.width = canvas.offsetWidth;
+    height = canvas.height = canvas.offsetHeight;
+    const count = Math.min(58, Math.max(24, Math.floor((width * height) / 19000)));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 2 + 1.2
+    }));
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  const hero = document.getElementById('about');
+  hero?.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  });
+  hero?.addEventListener('mouseleave', () => {
+    mouse.x = -9999;
+    mouse.y = -9999;
+  });
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const nodeColor = isLight ? 'rgba(2, 132, 199, 0.45)' : 'rgba(34, 211, 238, 0.55)';
+    const lineRGB = isLight ? '2, 132, 199' : '34, 211, 238';
+
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      n.x += n.vx;
+      n.y += n.vy;
+
+      if (n.x < 0 || n.x > width) n.vx *= -1;
+      if (n.y < 0 || n.y > height) n.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = nodeColor;
+      ctx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const m = nodes[j];
+        const dist = Math.hypot(n.x - m.x, n.y - m.y);
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(m.x, m.y);
+          ctx.strokeStyle = `rgba(${lineRGB}, ${(1 - dist / 130) * 0.22})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      const mDist = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+      if (mDist < 160) {
+        ctx.beginPath();
+        ctx.moveTo(n.x, n.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = `rgba(${lineRGB}, ${(1 - mDist / 160) * 0.42})`;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+}
+
+/* ---------- 5. Hero Typing Effect ---------- */
+function initTypingEffect() {
+  const el = document.getElementById('typingText');
+  if (!el) return;
+
+  const phrases = [
+    'Ph.D. in Computer Science (Risk-Averse RL)',
+    'Applied AI/ML Senior Associate @ JPMorgan Chase',
+    'PADI & NAUI Certified Scuba Diver 🤿',
+    'Long-Distance Runner & Marathon Relay Champ 🏃',
+    'Weekend Boulderer & Problem Solver 🧗'
+  ];
+
+  let pIdx = 0;
+  let cIdx = 0;
+  let deleting = false;
+
+  function tick() {
+    const current = phrases[pIdx];
+    if (!deleting) {
+      el.textContent = current.slice(0, cIdx + 1);
+      cIdx++;
+      if (cIdx === current.length) {
+        deleting = true;
+        setTimeout(tick, 1800);
+        return;
+      }
+      setTimeout(tick, 45);
+    } else {
+      el.textContent = current.slice(0, cIdx - 1);
+      cIdx--;
+      if (cIdx === 0) {
+        deleting = false;
+        pIdx = (pIdx + 1) % phrases.length;
+        setTimeout(tick, 320);
+        return;
+      }
+      setTimeout(tick, 24);
+    }
+  }
+
+  tick();
+}
+
+/* ---------- 6. Interactive Risk-Averse RL Gridworld Sandbox ---------- */
+function initRLSandbox() {
+  const gridEl = document.getElementById('rlGrid');
+  const captionEl = document.getElementById('rlCaption');
+  const stepsEl = document.getElementById('rlSteps');
+  const riskEl = document.getElementById('rlRisk');
+  const runBtn = document.getElementById('rlRunBtn');
+  const modeBtns = document.querySelectorAll('[data-rl-mode]');
+  if (!gridEl) return;
+
+  // 4 rows x 6 cols = 24 cells (indices 0..23)
+  // Row 3 (bottom): Start = 18, Cliff Hazards = 19, 20, 21, 22, Goal = 23
+  const HAZARDS = new Set([19, 20, 21, 22]);
+  const START = 18;
+  const GOAL = 23;
+
+  const PATHS = {
+    averse: [18, 12, 6, 0, 1, 2, 3, 4, 5, 11, 17, 23], // safe high road
+    neutral: [18, 12, 13, 14, 15, 16, 17, 23]         // cliff-hugging shortcut
+  };
+
+  let mode = 'averse';
+  let animTimer = null;
+
+  function renderGrid(agentIndex = START, visited = []) {
+    const pathSet = new Set(PATHS[mode]);
+    const visitedSet = new Set(visited);
+    gridEl.innerHTML = '';
+
+    for (let i = 0; i < 24; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'rl-cell';
+
+      if (HAZARDS.has(i)) {
+        cell.classList.add('hazard');
+        cell.textContent = '🌋';
+        cell.title = 'Tail-risk cliff hazard';
+      } else if (i === GOAL) {
+        cell.classList.add('goal');
+        cell.textContent = '💎';
+        cell.title = 'Goal reward';
+      } else if (pathSet.has(i)) {
+        cell.classList.add(mode === 'averse' ? 'path-safe' : 'path-risky');
+        if (visitedSet.has(i)) {
+          cell.textContent = '·';
+        }
+      }
+
+      if (i === agentIndex) {
+        cell.classList.add('agent');
+        cell.textContent = '🤖';
+      }
+
+      gridEl.appendChild(cell);
+    }
+  }
+
+  function updateCaption() {
+    if (mode === 'averse') {
+      captionEl.innerHTML = '<strong>Risk-Averse Policy:</strong> Takes the longer, safer route away from the reef cliff (🌋) to avoid catastrophic tail risk.';
+      riskEl.textContent = 'Low (0%)';
+    } else {
+      captionEl.innerHTML = '<strong>Risk-Neutral Policy:</strong> Hugs the cliff edge (🌋) for fewer steps — faster on average, but vulnerable to a random slip!';
+      riskEl.textContent = 'High (25%)';
+    }
+    stepsEl.textContent = String(PATHS[mode].length - 1);
+  }
+
+  function runAnimation() {
+    clearInterval(animTimer);
+    const path = PATHS[mode];
+    let step = 0;
+    const visited = [];
+    renderGrid(path[0], visited);
+
+    animTimer = setInterval(() => {
+      step++;
+      if (step >= path.length) {
+        clearInterval(animTimer);
+        return;
+      }
+      visited.push(path[step - 1]);
+      stepsEl.textContent = String(step);
+      renderGrid(path[step], visited);
+    }, 170);
+  }
+
+  modeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      modeBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      mode = btn.dataset.rlMode;
+      updateCaption();
+      runAnimation();
+    });
+  });
+
+  runBtn?.addEventListener('click', runAnimation);
+
+  updateCaption();
+  renderGrid(START, []);
+}
+
+/* ---------- 7. Hobby Widget 1: Scuba Depth Simulator ---------- */
+function initScubaWidget() {
+  const stage = document.getElementById('scubaStage');
+  const bubblesWrap = document.getElementById('scubaBubbles');
+  const slider = document.getElementById('depthSlider');
+  const depthVal = document.getElementById('depthValue');
+  const depthZone = document.getElementById('depthZone');
+  const pressureEl = document.getElementById('pressureReadout');
+
+  if (bubblesWrap) {
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement('span');
+      b.className = 'bubble';
+      const size = 5 + Math.random() * 11;
+      b.style.width = `${size}px`;
+      b.style.height = `${size}px`;
+      b.style.left = `${Math.random() * 94}%`;
+      b.style.animationDuration = `${3.2 + Math.random() * 4.5}s`;
+      b.style.animationDelay = `${Math.random() * 4}s`;
+      bubblesWrap.appendChild(b);
+    }
+  }
+
+  function updateDepth(m) {
+    const depth = Number(m);
+    const atm = (depth / 10 + 1).toFixed(1);
+    if (depthVal) depthVal.textContent = `${depth}m`;
+    if (pressureEl) pressureEl.textContent = `${atm} ATM`;
+
+    if (depth <= 12) {
+      depthZone.textContent = 'Sunlit Coral Garden 🐠';
+      stage.style.background = 'linear-gradient(180deg, #38bdf8 0%, #0284c7 50%, #0369a1 100%)';
+    } else if (depth <= 22) {
+      depthZone.textContent = 'Reef Wall & Turtles 🐢';
+      stage.style.background = 'linear-gradient(180deg, #0ea5e9 0%, #0369a1 48%, #082f49 100%)';
+    } else {
+      depthZone.textContent = 'AOW Deep Blue Zone 🦈';
+      stage.style.background = 'linear-gradient(180deg, #0369a1 0%, #0c4a6e 45%, #020617 100%)';
+    }
+  }
+
+  slider?.addEventListener('input', e => updateDepth(e.target.value));
+  if (slider) updateDepth(slider.value);
+}
+
+/* ---------- 8. Hobby Widget 2: Long-Distance Running ---------- */
+function initRunningWidget() {
+  const btns = document.querySelectorAll('.run-dist-btn');
+  const distDisplay = document.getElementById('runDistDisplay');
+  const metaDisplay = document.getElementById('runMetaDisplay');
+  const runPath = document.getElementById('runPath');
+
+  const paths = {
+    '10K': 'M 18 165 C 90 140, 140 130, 195 100 C 250 72, 295 85, 348 56',
+    'Half': 'M 18 165 C 70 155, 85 95, 135 110 C 185 125, 215 65, 265 82 C 300 94, 325 58, 348 48',
+    'Full': 'M 18 170 C 55 120, 95 150, 130 92 C 165 40, 210 135, 255 75 C 295 30, 322 72, 348 38'
+  };
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (distDisplay) distDisplay.textContent = btn.dataset.km;
+      if (metaDisplay) metaDisplay.textContent = btn.dataset.meta;
+
+      if (runPath) {
+        runPath.setAttribute('d', paths[btn.dataset.dist] || paths.Half);
+        runPath.style.transition = 'none';
+        runPath.style.strokeDashoffset = '420';
+        requestAnimationFrame(() => {
+          runPath.style.transition = 'stroke-dashoffset 0.9s ease';
+          runPath.style.strokeDashoffset = '0';
+        });
+      }
+    });
+  });
+}
+
+/* ---------- 9. Hobby Widget 3: Interactive Bouldering Wall ---------- */
+function initBoulderingWidget() {
+  const holds = document.querySelectorAll('#climbingWall .hold');
+  const progressEl = document.getElementById('boulderProgress');
+  const statusEl = document.getElementById('boulderStatus');
+  const resetBtn = document.getElementById('boulderReset');
+  const litSet = new Set();
+
+  function updateBoulderUI() {
+    const count = litSet.size;
+    if (progressEl) progressEl.textContent = `${count} / ${holds.length} Holds`;
+    if (count === 0) {
+      statusEl.textContent = 'Tap the holds to send the route!';
+    } else if (count < holds.length) {
+      statusEl.textContent = `Nice beta! ${holds.length - count} move${holds.length - count > 1 ? 's' : ''} left...`;
+    } else {
+      statusEl.textContent = '🎉 TOPPED OUT! Clean V4 send!';
+      showToast('🧗 Clean send! Route-reading = real-life MDP planning.');
+    }
+  }
+
+  holds.forEach(hold => {
+    hold.addEventListener('click', () => {
+      const step = hold.dataset.step;
+      if (litSet.has(step)) {
+        litSet.delete(step);
+        hold.classList.remove('lit');
+      } else {
+        litSet.add(step);
+        hold.classList.add('lit');
+      }
+      updateBoulderUI();
+    });
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    litSet.clear();
+    holds.forEach(h => h.classList.remove('lit'));
+    updateBoulderUI();
+  });
+}
+
+/* ---------- 10. Publication & Project Filters ---------- */
+function initFilters() {
+  const pubBtns = document.querySelectorAll('#pubFilterBar .filter-btn');
+  const pubCards = document.querySelectorAll('#pubList .pub-card');
+
+  pubBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      pubBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      pubCards.forEach(card => {
+        const match = filter === 'all' || card.dataset.venue === filter;
+        card.style.display = match ? '' : 'none';
+      });
+    });
+  });
+
+  const projBtns = document.querySelectorAll('#projFilterBar .filter-btn');
+  const projCards = document.querySelectorAll('#projectsGrid .project-card');
+  const projGroups = document.querySelectorAll('#projectsGrid [data-project-group]');
+
+  projBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      projBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      projCards.forEach(card => {
+        const cats = (card.dataset.cat || '').split(' ');
+        const match = filter === 'all' || cats.includes(filter);
+        card.style.display = match ? '' : 'none';
+      });
+      projGroups.forEach(group => {
+        const hasVisible = Array.from(group.querySelectorAll('.project-card'))
+          .some(c => c.style.display !== 'none');
+        group.style.display = hasVisible ? '' : 'none';
+      });
+    });
+  });
+
+  const newsBtns = document.querySelectorAll('#newsFilterBar .filter-btn');
+  const newsItems = document.querySelectorAll('#newsList .news-item');
+  const newsEmptyEl = document.getElementById('newsEmpty');
+  const toggleNewsBtn = document.getElementById('toggleNewsBtn');
+  const selectedNewsCats = new Set(Array.from(newsBtns).map(b => b.dataset.filter));
+  let showArchivedNews = false;
+
+  function applyNewsFilter() {
+    newsBtns.forEach(b => b.classList.toggle('active', selectedNewsCats.has(b.dataset.filter)));
+
+    let hiddenArchiveCount = 0;
+    let matchingArchiveCount = 0;
+    let visibleCount = 0;
+
+    newsItems.forEach(item => {
+      const catMatch = selectedNewsCats.has(item.dataset.newsCat);
+      const isArchive = item.dataset.newsArchive === 'true';
+      if (isArchive && catMatch) matchingArchiveCount++;
+
+      const visible = catMatch && (!isArchive || showArchivedNews);
+      if (isArchive && catMatch && !visible) hiddenArchiveCount++;
+      if (visible) visibleCount++;
+
+      item.style.display = visible ? '' : 'none';
+      if (visible) item.classList.add('visible');
+    });
+
+    if (newsEmptyEl) {
+      newsEmptyEl.style.display = visibleCount === 0 ? '' : 'none';
+    }
+
+    if (toggleNewsBtn) {
+      if (matchingArchiveCount === 0) {
+        toggleNewsBtn.style.display = 'none';
+      } else {
+        toggleNewsBtn.style.display = '';
+        toggleNewsBtn.innerHTML = showArchivedNews
+          ? '<i class="fa-solid fa-chevron-up"></i> Show Less'
+          : `<i class="fa-solid fa-chevron-down"></i> View More News (${hiddenArchiveCount} earlier)`;
+      }
+    }
+  }
+
+  newsBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      if (selectedNewsCats.has(filter)) {
+        selectedNewsCats.delete(filter);
+      } else {
+        selectedNewsCats.add(filter);
+      }
+      applyNewsFilter();
+    });
+  });
+
+  toggleNewsBtn?.addEventListener('click', () => {
+    showArchivedNews = !showArchivedNews;
+    applyNewsFilter();
+  });
+
+  if (newsItems.length > 0) {
+    applyNewsFilter();
+  }
+
+  const raceBtns = document.querySelectorAll('#raceFilterBar .filter-btn');
+  const raceRows = document.querySelectorAll('#raceTableBody tr');
+
+  raceBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      raceBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      raceRows.forEach(row => {
+        const match = filter === 'all' || row.dataset.raceType === filter;
+        row.style.display = match ? '' : 'none';
+      });
+    });
+  });
+}
+
+/* ---------- 11. Collapsible Earlier Work ---------- */
+function initWorkToggle() {
+  const btn = document.getElementById('toggleWorkBtn');
+  const extra = document.getElementById('earlierWork');
+  if (!btn || !extra) return;
+
+  btn.addEventListener('click', () => {
+    const isOpen = extra.classList.toggle('open');
+    btn.innerHTML = isOpen
+      ? '<i class="fa-solid fa-chevron-up"></i> Hide Earlier Roles'
+      : '<i class="fa-solid fa-chevron-down"></i> Show Earlier Leadership & Roles';
+  });
+}
+
+/* ---------- 12. PDF Preview Modal ---------- */
+function initPDFModal() {
+  const modal = document.getElementById('pdfModal');
+  const closeBtn = document.getElementById('pdfModalClose');
+  const frame = document.getElementById('pdfModalFrame');
+
+  function closeModal() {
+    modal?.classList.remove('open');
+    if (frame) frame.src = '';
+    document.body.style.overflow = '';
+  }
+
+  closeBtn?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', e => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modal?.classList.contains('open')) {
+      closeModal();
+    }
+  });
+}
+
+window.openPDFModal = function (pdfUrl, title) {
+  const modal = document.getElementById('pdfModal');
+  const frame = document.getElementById('pdfModalFrame');
+  const titleEl = document.getElementById('pdfModalTitle');
+  const dlLink = document.getElementById('pdfModalDownload');
+
+  if (!modal || !frame) return;
+  if (titleEl) titleEl.textContent = title || 'Document Preview';
+  if (dlLink) dlLink.href = pdfUrl;
+  frame.src = pdfUrl;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+};
+
+/* ---------- 13. Monkie Easter Egg ---------- */
+function initMonkieEasterEgg() {
+  const eggBtn = document.getElementById('monkieEgg');
+  if (!eggBtn) return;
+
+  const facts = [
+    '🐒 Fun fact: I speak English, Mandarin, Cantonese, Malay, Hakka & Hokkien!',
+    '🤿 Fun fact: 3× dive certified — PADI Open Water (2012), PADI Advanced Open Water (2013) & NAUI Open Water (2019)!',
+    '🏃 Fun fact: Won 1st Place Co-ed Relay at the 2016 Manchester City Marathon!',
+    '🧗 Fun fact: Bouldering route-reading is basically solving a finite-horizon MDP.',
+    '🏆 Fun fact: Received the AISTATS 2025 Best Reviewer Award!'
+  ];
+  let idx = 0;
+
+  eggBtn.addEventListener('click', () => {
+    showToast(facts[idx % facts.length]);
+    idx++;
+  });
+}
+
+/* ---------- 14. Auto-Updated Google Scholar Citation Count ---------- */
+async function initScholarStats() {
+  const countEl = document.getElementById('scholarCitations');
+  const subLabelEl = document.getElementById('scholarSubLabel');
+  const pillCountEl = document.getElementById('scholarPillCount');
+  if (!countEl && !pillCountEl) return;
+
+  try {
+    const res = await fetch('assets/data/scholar.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (typeof data.citations === 'number') {
+      const formatted = data.citations.toLocaleString();
+      if (countEl) countEl.textContent = formatted;
+      if (pillCountEl) pillCountEl.textContent = formatted;
+      if (subLabelEl && data.h_index != null) {
+        subLabelEl.textContent = `Google Scholar Citations · h-index ${data.h_index}`;
+      }
+    }
+  } catch {
+    // Gracefully keep static HTML fallback when opened directly via file://
+  }
+}

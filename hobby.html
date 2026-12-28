@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Jia Lin Hau (Monkie) — Hobbies & Adventures: Scuba Diving, Long-Distance Running, and Bouldering." />
+  <meta name="author" content="Jia Lin Hau" />
+  <title>Hobby — Jia Lin Hau (Monkie)</title>
+
+  <link rel="icon" type="image/png" href="assets/img/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>(function(){var t=localStorage.getItem('monkie-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body id="page-top">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="index.html">
+        <img class="nav-avatar" src="assets/img/profile.jpg" alt="Jia Lin Hau" />
+        <span>Jia Lin Hau</span>
+        <span class="brand-tag">Monkie</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">About</a>
+        <a class="nav-link" href="experience.html">Experience &amp; Education</a>
+        <a class="nav-link" href="research.html">Project &amp; Research</a>
+        <a class="nav-link active" href="hobby.html">Hobby</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+      <div class="container page-hero-inner">
+        <div>
+          <div class="section-eyebrow">Beyond the Terminal</div>
+          <h1 class="page-hero-title">Hobbies &amp; <span class="gradient-text">Adventures</span></h1>
+          <p class="page-hero-desc">
+            I like challenges that test both patience and composure — whether 30 meters underwater,
+            mile 20 of a race, or figuring out the beta on an overhang. Try out the interactive widgets below!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Hobby Showcase -->
+    <section class="section" id="hobby">
+      <div class="container">
+        <div class="hobby-grid">
+          <!-- 1. SCUBA DIVING -->
+          <article class="hobby-card reveal">
+            <div class="hobby-stage stage-scuba" id="scubaStage">
+              <div class="scuba-bubbles" id="scubaBubbles" aria-hidden="true"></div>
+              <div class="scuba-hud">
+                <span class="stage-pill"><i class="fa-solid fa-water"></i> DIVE COMPUTER</span>
+                <div class="depth-readout">
+                  <div class="depth-value" id="depthValue">18m</div>
+                  <div class="depth-zone" id="depthZone">Reef Wall &amp; Turtles 🐢</div>
+                </div>
+              </div>
+              <div class="scuba-controls">
+                <label for="depthSlider">
+                  <span>Simulate Depth</span>
+                  <span id="pressureReadout">2.8 ATM</span>
+                </label>
+                <input class="scuba-slider" id="depthSlider" type="range" min="5" max="30" value="18" aria-label="Simulate scuba dive depth in meters" />
+              </div>
+            </div>
+
+            <div class="hobby-body">
+              <div class="hobby-title-row">
+                <h2 class="hobby-title">
+                  <a href="diving.html" style="color: inherit; display: inline-flex; align-items: center; gap: 0.45rem;">
+                    Scuba Diving <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem; color: var(--accent-cyan);"></i>
+                  </a>
+                </h2>
+                <span class="venue-badge">AOW Diver</span>
+              </div>
+              <p class="hobby-desc">
+                Nothing resets the mind like weightlessness and the sound of bubbles.
+                Exploring coral walls, drift dives, and marine life is my favorite way to disconnect from screens.
+              </p>
+              <div class="hobby-highlights">
+                <div class="hobby-highlight-item">
+                  <i class="fa-solid fa-certificate"></i>
+                  <span><strong>NAUI Open Water Scuba Diver</strong> (2019)</span>
+                </div>
+                <div class="hobby-highlight-item">
+                  <i class="fa-solid fa-certificate"></i>
+                  <span><strong>PADI Advanced Open Water Diver</strong> (2013)</span>
+                </div>
+                <div class="hobby-highlight-item">
+                  <i class="fa-solid fa-certificate"></i>
+                  <span><strong>PADI Open Water Diver</strong> (2012)</span>
+                </div>
+              </div>
+              <div class="action-links" style="margin-top: 0.9rem;">
+                <a class="chip-link" href="diving.html"><i class="fa-solid fa-book-open"></i> Dive Highlight Log &amp; Photos</a>
+                <a class="chip-link" href="https://www.instagram.com/stories/highlights/18000127012466331/" target="_blank" rel="noopener">
+                  <i class="fa-brands fa-instagram"></i> IG Highlights
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. LONG-DISTANCE RUNNING -->
+          <article class="hobby-card reveal">
+            <div class="hobby-stage stage-running">
+              <svg class="run-svg" viewBox="0 0 360 205" preserveAspectRatio="none" aria-hidden="true">
+                <path class="run-path" id="runPath" d="M 18 165 C 70 155, 85 95, 135 110 C 185 125, 215 65, 265 82 C 300 94, 325 58, 348 48" />
+                <circle cx="18" cy="165" r="5" fill="#34d399" />
+                <circle cx="348" cy="48" r="6" fill="#fb7185" />
+              </svg>
+              <div class="scuba-hud">
+                <span class="stage-pill"><i class="fa-solid fa-person-running"></i> DISTANCE LOG</span>
+                <div class="depth-readout">
+                  <div class="depth-value" id="runDistDisplay">21.1 km</div>
+                  <div class="depth-zone" id="runMetaDisplay">Half Marathon · Endurance</div>
+                </div>
+              </div>
+              <div class="run-controls" role="group" aria-label="Select running distance">
+                <button class="run-dist-btn" data-dist="10K" data-km="10.0 km" data-meta="Tempo &amp; Speed" type="button">10K</button>
+                <button class="run-dist-btn active" data-dist="Half" data-km="21.1 km" data-meta="Half Marathon · Endurance" type="button">Half</button>
+                <button class="run-dist-btn" data-dist="Full" data-km="42.2 km" data-meta="Marathon · Grit Mode" type="button">Full</button>
+              </div>
+            </div>
+
+            <div class="hobby-body">
+              <div class="hobby-title-row">
+                <h2 class="hobby-title">
+                  <a href="running.html" style="color: inherit; display: inline-flex; align-items: center; gap: 0.45rem;">
+                    Long-Distance Running <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem; color: var(--accent-cyan);"></i>
+                  </a>
+                </h2>
+                <span class="venue-badge neurips">Endurance</span>
+              </div>
+              <p class="hobby-desc">
+                Long runs are where my best research ideas and debugging breakthroughs happen.
+                I love the rhythm of steady mileage, race-day energy, and pushing past mental walls.
+              </p>
+              <div class="hobby-highlights">
+                <div class="hobby-highlight-item">
+                  <i class="fa-solid fa-trophy"></i>
+                  <span><strong>1st Place (Co-ed Relay)</strong> — 2016 Manchester City Marathon (3:11:39)</span>
+                </div>
+                <div class="hobby-highlight-item">
+                  <i class="fa-solid fa-medal"></i>
+                  <span><strong>4th Place (Div. M0119)</strong> — 2015 Seacoast Half Marathon (1:33:35)</span>
+                </div>
+              </div>
+              <div class="action-links" style="margin-top: 0.9rem;">
+                <a class="chip-link" href="running.html"><i class="fa-solid fa-stopwatch"></i> Race Log, Splits &amp; Photos</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. BOULDERING -->
+          <article class="hobby-card reveal">
+            <div class="hobby-stage stage-bouldering">
+              <div class="scuba-hud">
+                <span class="stage-pill"><i class="fa-solid fa-mountain"></i> CLICK HOLDS TO CLIMB</span>
+                <div class="depth-readout">
+                  <div class="depth-value" id="boulderGrade">V4</div>
+                  <div class="depth-zone" id="boulderProgress">0 / 5 Holds</div>
+                </div>
+              </div>
+
+              <div class="climbing-wall" id="climbingWall" aria-label="Interactive bouldering wall">
+                <button class="hold" data-step="1" style="left: 16%; bottom: 10px; background: #22d3ee; color: #22d3ee;" type="button" aria-label="Start hold 1">
+                  <span class="hold-tag">START</span>
+                </button>
+                <button class="hold" data-step="2" style="left: 38%; bottom: 38px; background: #34d399; color: #34d399;" type="button" aria-label="Hold 2"></button>
+                <button class="hold" data-step="3" style="left: 26%; bottom: 72px; background: #f59e0b; color: #f59e0b;" type="button" aria-label="Hold 3"></button>
+                <button class="hold" data-step="4" style="left: 58%; bottom: 86px; background: #fb7185; color: #fb7185;" type="button" aria-label="Hold 4"></button>
+                <button class="hold" data-step="5" style="left: 76%; bottom: 112px; background: #a78bfa; color: #a78bfa;" type="button" aria-label="Top finish hold">
+                  <span class="hold-tag">TOP</span>
+                </button>
+              </div>
+
+              <div class="boulder-footer">
+                <span id="boulderStatus">Tap the holds to send the route!</span>
+                <button class="boulder-reset" id="boulderReset" type="button">Reset</button>
+              </div>
+            </div>
+
+            <div class="hobby-body">
+              <div class="hobby-title-row">
+                <h2 class="hobby-title">Bouldering</h2>
+                <span class="venue-badge aistats">Problem Solver</span>
+              </div>
+              <p class="hobby-desc">
+                Bouldering is physical optimization — finding the right sequence of moves, balance shifts,
+                and heel hooks to turn an impossible crux into a clean send.
+              </p>
+              <div class="hobby-highlights">
+                <div class="hobby-highlight-item">
+                  <i class="fa-solid fa-hand-fist"></i>
+                  <span><strong>Favorite Style:</strong> Technical slabs &amp; dynamic overhangs</span>
+                </div>
+                <div class="hobby-highlight-item">
+                  <i class="fa-solid fa-brain"></i>
+                  <span><strong>Mindset:</strong> Route-reading is basically real-life MDP planning</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Built with curiosity by <strong>Jia Lin Hau (Monkie)</strong> · Hosted on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>

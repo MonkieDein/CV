@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Jia Lin Hau (Monkie) — Long-Distance Running Race Log, Marathon Splits, Personal Bests, and Race Photos." />
+  <meta name="author" content="Jia Lin Hau" />
+  <title>Long-Distance Running — Jia Lin Hau (Monkie)</title>
+
+  <link rel="icon" type="image/png" href="assets/img/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>(function(){var t=localStorage.getItem('monkie-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body id="page-top">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="index.html">
+        <img class="nav-avatar" src="assets/img/profile.jpg" alt="Jia Lin Hau" />
+        <span>Jia Lin Hau</span>
+        <span class="brand-tag">Monkie</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">About</a>
+        <a class="nav-link" href="experience.html">Experience &amp; Education</a>
+        <a class="nav-link" href="research.html">Project &amp; Research</a>
+        <a class="nav-link active" href="hobby.html">Hobby</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+      <div class="container page-hero-inner">
+        <div>
+          <div class="section-eyebrow">
+            <a href="hobby.html" style="color: var(--accent-cyan);"><i class="fa-solid fa-arrow-left"></i> Back to Hobbies &amp; Adventures</a>
+          </div>
+          <h1 class="page-hero-title">Long-Distance <span class="gradient-text">Running Log</span></h1>
+          <p class="page-hero-desc">
+            A running archive of recorded marathons, half marathons, relays, official splits, and race memories from Borneo to the US East Coast.
+          </p>
+        </div>
+        <div class="quick-jump">
+          <a class="chip-link" href="#race-log"><i class="fa-solid fa-stopwatch"></i> Race Table</a>
+          <a class="chip-link" href="#splits"><i class="fa-solid fa-chart-line"></i> Marathon Splits</a>
+          <a class="chip-link" href="#race-photos"><i class="fa-brands fa-instagram"></i> Race Photos</a>
+        </div>
+      </div>
+
+      <!-- Quick Running Stats -->
+      <div class="container">
+        <div class="stats-strip reveal" style="margin-top: 2rem;">
+          <div class="stat-card">
+            <div class="stat-number">3:50:02</div>
+            <div class="stat-label">Full Marathon PR (NJ 2017)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">1:33:35</div>
+            <div class="stat-label">Half Marathon PR (Seacoast 2015)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Recorded Full Marathons</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">1st</div>
+            <div class="stat-label">Co-ed Relay (Manchester 2016)</div>
+          </div>
+        </div>
+        <!-- 2027 Running Goals -->
+        <div class="ig-highlight-banner reveal" style="margin-top: 1.25rem; margin-bottom: 0;">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom: 0.25rem;">Next Milestone</div>
+            <h3><i class="fa-solid fa-bullseye" style="color: var(--accent-coral);"></i> 2027 Goals</h3>
+            <p>Chasing new personal bests in both the full and half marathon.</p>
+          </div>
+          <div class="action-links">
+            <span class="dive-badge race-full" style="font-size: 0.82rem; padding: 0.45rem 0.9rem;">
+              <i class="fa-solid fa-flag-checkered"></i> Sub 3:30 Full Marathon <span style="opacity: 0.8;">(PR: 3:50:02)</span>
+            </span>
+            <span class="dive-badge" style="font-size: 0.82rem; padding: 0.45rem 0.9rem;">
+              <i class="fa-solid fa-bolt"></i> Sub 1:30 Half Marathon <span style="opacity: 0.8;">(PR: 1:33:35)</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         RECORDED RACE LOG TABLE (NEWEST FIRST)
+         ================================================================ -->
+    <section class="section" id="race-log">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">Official Results &amp; Milestones</div>
+            <h2 class="section-title">Recorded Races</h2>
+            <p class="section-desc">Sorted newest first. Includes recorded races from 2012 through 2026.</p>
+          </div>
+          <div class="filter-bar" id="raceFilterBar" role="group" aria-label="Filter races by distance">
+            <button class="filter-btn active" data-filter="all" type="button">All (9)</button>
+            <button class="filter-btn" data-filter="full" type="button">Full Marathon</button>
+            <button class="filter-btn" data-filter="half" type="button">Half Marathon</button>
+            <button class="filter-btn" data-filter="relay" type="button">Relay</button>
+          </div>
+        </div>
+
+        <div class="dive-log-card reveal">
+          <div class="dive-log-table-wrap">
+            <table class="dive-log-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Date</th>
+                  <th>Race</th>
+                  <th>Distance</th>
+                  <th>Finish Time</th>
+                  <th>Splits / Notes</th>
+                  <th>Records</th>
+                </tr>
+              </thead>
+              <tbody id="raceTableBody">
+                <tr data-race-type="full">
+                  <td><strong>#01</strong></td>
+                  <td>2026</td>
+                  <td><strong>Hartford Marathon</strong></td>
+                  <td><span class="dive-badge race-full">Full Marathon</span></td>
+                  <td><strong>3:57:25</strong></td>
+                  <td>
+                    <div class="split-pills">
+                      <span class="split-pill">10K: 49:01</span>
+                      <span class="split-pill">Half: 1:47:34</span>
+                      <span class="split-pill">21M: 3:18:59</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="action-links">
+                      <a class="chip-link" href="https://marathonguide.com/races/run/hartford-marathon-27/2026/results/15653710/" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-stopwatch"></i> Result
+                      </a>
+                      <a class="chip-link" href="https://www.instagram.com/p/Dea4VGwkR-9/" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-instagram"></i> Post
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-race-type="full">
+                  <td><strong>#02</strong></td>
+                  <td>2025</td>
+                  <td><strong>Richmond Marathon</strong></td>
+                  <td><span class="dive-badge race-full">Full Marathon</span></td>
+                  <td><strong>4:54:38</strong></td>
+                  <td>
+                    <div class="split-pills">
+                      <span class="split-pill">10K: 53:18</span>
+                      <span class="split-pill">Half: 2:01:20</span>
+                      <span class="split-pill">20M: 3:27:57</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="action-links">
+                      <a class="chip-link" href="https://runsignup.com/Race/Results/53399/IndividualResult/hPGM?resultSetId=621927#U116167779" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-stopwatch"></i> Result
+                      </a>
+                      <a class="chip-link" href="https://www.instagram.com/p/DRI_367kTs-/" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-instagram"></i> Post
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-race-type="full">
+                  <td><strong>#03</strong></td>
+                  <td>2017</td>
+                  <td><strong>New Jersey Marathon</strong></td>
+                  <td><span class="dive-badge race-full">Full Marathon</span></td>
+                  <td><strong>3:50:02</strong> <span class="pr-tag">PR</span></td>
+                  <td>
+                    <div class="split-pills">
+                      <span class="split-pill">10K: 40:21</span>
+                      <span class="split-pill">Half: 1:34:32</span>
+                      <span class="split-pill">20M: 2:38:06</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="action-links">
+                      <a class="chip-link" href="https://www.athlinks.com/event/5179/results/Event/601788/Course/910272/Bib/2161" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-stopwatch"></i> Result
+                      </a>
+                      <a class="chip-link" href="https://www.instagram.com/p/BThMCdjlkTB/" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-instagram"></i> Post
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-race-type="relay">
+                  <td><strong>#04</strong></td>
+                  <td>2016</td>
+                  <td><strong>Manchester City Marathon by SNHU</strong></td>
+                  <td><span class="dive-badge race-relay">Marathon Relay</span></td>
+                  <td><strong>3:11:39</strong></td>
+                  <td>🏆 1st Place (Co-ed Relay)</td>
+                  <td>
+                    <div class="action-links">
+                      <a class="chip-link" href="https://millenniumrunning.com/results-manchester-city-marathon-powered-snhu-2016/19639/#/race/6RoRW/mr/R91" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-stopwatch"></i> Result
+                      </a>
+                      <a class="chip-link" href="https://www.facebook.com/photo/?fbid=10205709683860418&set=a.1275680351174" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-facebook"></i> Photo
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-race-type="half">
+                  <td><strong>#05</strong></td>
+                  <td>Nov 8, 2015</td>
+                  <td><strong>Seacoast Half Marathon</strong></td>
+                  <td><span class="dive-badge">Half Marathon</span></td>
+                  <td><strong>1:33:35</strong> <span class="pr-tag">PR</span></td>
+                  <td>🏅 4th Place (Div. M0119)</td>
+                  <td>
+                    <div class="action-links">
+                      <a class="chip-link" href="https://www.iresultslive.com/results/?op=individual&racename=TIME&eid=1517&bib=1279" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-stopwatch"></i> Result
+                      </a>
+                      <a class="chip-link" href="https://www.instagram.com/p/91T_Sio4gU/" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-instagram"></i> Post
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-race-type="full">
+                  <td><strong>#06</strong></td>
+                  <td>May 3, 2015</td>
+                  <td><strong>Borneo International Marathon</strong></td>
+                  <td><span class="dive-badge race-full">Full Marathon</span></td>
+                  <td><span style="color: var(--text-muted);">Unknown</span></td>
+                  <td>First recorded Full Marathon</td>
+                  <td>
+                    <div class="action-links">
+                      <a class="chip-link" href="https://www.instagram.com/p/2NbyT5o4iE/" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-instagram"></i> Post
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-race-type="half">
+                  <td><strong>#07</strong></td>
+                  <td>May 4, 2014</td>
+                  <td><strong>Borneo International Marathon</strong></td>
+                  <td><span class="dive-badge">Half Marathon</span></td>
+                  <td><span style="color: var(--text-muted);">Unknown</span></td>
+                  <td>Sabah, Malaysia</td>
+                  <td>
+                    <div class="action-links">
+                      <a class="chip-link" href="https://www.instagram.com/p/pLlh7eo4ln/" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-instagram"></i> Post
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-race-type="half">
+                  <td><strong>#08</strong></td>
+                  <td>May 5, 2013</td>
+                  <td><strong>Borneo International Marathon</strong></td>
+                  <td><span class="dive-badge">Half Marathon</span></td>
+                  <td><span style="color: var(--text-muted);">Unknown</span></td>
+                  <td>Sabah, Malaysia</td>
+                  <td>
+                    <div class="action-links">
+                      <a class="chip-link" href="https://www.instagram.com/p/dawK4oo4s7/" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-instagram"></i> Post
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-race-type="half">
+                  <td><strong>#09</strong></td>
+                  <td>May 6, 2012</td>
+                  <td><strong>Borneo International Marathon</strong></td>
+                  <td><span class="dive-badge">Half Marathon</span></td>
+                  <td><span style="color: var(--text-muted);">Unknown</span></td>
+                  <td>Sabah, Malaysia</td>
+                  <td>
+                    <div class="action-links">
+                      <a class="chip-link" href="https://www.instagram.com/p/dawK4oo4s7/" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-instagram"></i> Post
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         MARATHON SPLITS BREAKDOWN
+         ================================================================ -->
+    <section class="section section-alt" id="splits">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">Pacing Breakdown</div>
+            <h2 class="section-title">Full Marathon Splits</h2>
+          </div>
+        </div>
+
+        <div class="awards-grid">
+          <div class="award-card reveal">
+            <div class="award-cat"><i class="fa-solid fa-flag-checkered"></i> 2026 Hartford Marathon</div>
+            <ul class="award-list">
+              <li><strong>10K Split:</strong> 49:01</li>
+              <li><strong>Half Marathon:</strong> 1:47:34</li>
+              <li><strong>21 Mile Split:</strong> 3:18:59</li>
+              <li><strong>Finish (26.2M):</strong> 3:57:25</li>
+            </ul>
+          </div>
+
+          <div class="award-card reveal">
+            <div class="award-cat"><i class="fa-solid fa-flag-checkered"></i> 2025 Richmond Marathon</div>
+            <ul class="award-list">
+              <li><strong>10K Split:</strong> 53:18</li>
+              <li><strong>Half Marathon:</strong> 2:01:20</li>
+              <li><strong>20 Mile Split:</strong> 3:27:57</li>
+              <li><strong>Finish (26.2M):</strong> 4:54:38</li>
+            </ul>
+          </div>
+
+          <div class="award-card reveal">
+            <div class="award-cat"><i class="fa-solid fa-trophy"></i> 2017 New Jersey Marathon (PR)</div>
+            <ul class="award-list">
+              <li><strong>10K Split:</strong> 40:21</li>
+              <li><strong>Half Marathon:</strong> 1:34:32</li>
+              <li><strong>20 Mile Split:</strong> 2:38:06</li>
+              <li><strong>Finish (26.2M):</strong> 3:50:02</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         RACE PHOTOS GALLERY (INSTAGRAM EMBEDS)
+         ================================================================ -->
+    <section class="section" id="race-photos">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">Finish Line Memories</div>
+            <h2 class="section-title">Race Photos &amp; Posts</h2>
+          </div>
+        </div>
+
+        <!-- Embedded Instagram Race Posts (Newest First) -->
+        <div class="ig-grid">
+          <div class="ig-embed-card reveal">
+            <div class="ig-embed-head">
+              <span class="dive-badge race-full">2026 · Hartford Marathon</span>
+              <a class="chip-link" href="https://www.instagram.com/p/Dea4VGwkR-9/" target="_blank" rel="noopener">
+                <i class="fa-brands fa-instagram"></i> Instagram
+              </a>
+            </div>
+            <blockquote
+              class="instagram-media"
+              data-instgrm-captioned
+              data-instgrm-permalink="https://www.instagram.com/p/Dea4VGwkR-9/?utm_source=ig_embed"
+              data-instgrm-version="14">
+              <a href="https://www.instagram.com/p/Dea4VGwkR-9/" target="_blank" rel="noopener">View 2026 Hartford Marathon post on Instagram</a>
+            </blockquote>
+          </div>
+
+          <div class="ig-embed-card reveal">
+            <div class="ig-embed-head">
+              <span class="dive-badge race-full">2025 · Richmond Marathon</span>
+              <a class="chip-link" href="https://www.instagram.com/p/DRI_367kTs-/" target="_blank" rel="noopener">
+                <i class="fa-brands fa-instagram"></i> Instagram
+              </a>
+            </div>
+            <blockquote
+              class="instagram-media"
+              data-instgrm-captioned
+              data-instgrm-permalink="https://www.instagram.com/p/DRI_367kTs-/?utm_source=ig_embed"
+              data-instgrm-version="14">
+              <a href="https://www.instagram.com/p/DRI_367kTs-/" target="_blank" rel="noopener">View 2025 Richmond Marathon post on Instagram</a>
+            </blockquote>
+          </div>
+
+          <div class="ig-embed-card reveal">
+            <div class="ig-embed-head">
+              <span class="dive-badge race-full">2017 · NJ Marathon (PR)</span>
+              <a class="chip-link" href="https://www.instagram.com/p/BThMCdjlkTB/" target="_blank" rel="noopener">
+                <i class="fa-brands fa-instagram"></i> Instagram
+              </a>
+            </div>
+            <blockquote
+              class="instagram-media"
+              data-instgrm-captioned
+              data-instgrm-permalink="https://www.instagram.com/p/BThMCdjlkTB/?utm_source=ig_embed"
+              data-instgrm-version="14">
+              <a href="https://www.instagram.com/p/BThMCdjlkTB/" target="_blank" rel="noopener">View 2017 New Jersey Marathon post on Instagram</a>
+            </blockquote>
+          </div>
+
+          <div class="ig-embed-card reveal">
+            <div class="ig-embed-head">
+              <span class="dive-badge">2015 · Seacoast Half (PR)</span>
+              <a class="chip-link" href="https://www.instagram.com/p/91T_Sio4gU/" target="_blank" rel="noopener">
+                <i class="fa-brands fa-instagram"></i> Instagram
+              </a>
+            </div>
+            <blockquote
+              class="instagram-media"
+              data-instgrm-captioned
+              data-instgrm-permalink="https://www.instagram.com/p/91T_Sio4gU/?utm_source=ig_embed"
+              data-instgrm-version="14">
+              <a href="https://www.instagram.com/p/91T_Sio4gU/" target="_blank" rel="noopener">View 2015 Seacoast Half Marathon post on Instagram</a>
+            </blockquote>
+          </div>
+
+          <div class="ig-embed-card reveal">
+            <div class="ig-embed-head">
+              <span class="dive-badge race-full">2015 · Borneo Full</span>
+              <a class="chip-link" href="https://www.instagram.com/p/2NbyT5o4iE/" target="_blank" rel="noopener">
+                <i class="fa-brands fa-instagram"></i> Instagram
+              </a>
+            </div>
+            <blockquote
+              class="instagram-media"
+              data-instgrm-captioned
+              data-instgrm-permalink="https://www.instagram.com/p/2NbyT5o4iE/?utm_source=ig_embed"
+              data-instgrm-version="14">
+              <a href="https://www.instagram.com/p/2NbyT5o4iE/" target="_blank" rel="noopener">View 2015 Borneo International Marathon post on Instagram</a>
+            </blockquote>
+          </div>
+
+          <div class="ig-embed-card reveal">
+            <div class="ig-embed-head">
+              <span class="dive-badge">2014 · Borneo Half</span>
+              <a class="chip-link" href="https://www.instagram.com/p/pLlh7eo4ln/" target="_blank" rel="noopener">
+                <i class="fa-brands fa-instagram"></i> Instagram
+              </a>
+            </div>
+            <blockquote
+              class="instagram-media"
+              data-instgrm-captioned
+              data-instgrm-permalink="https://www.instagram.com/p/pLlh7eo4ln/?utm_source=ig_embed"
+              data-instgrm-version="14">
+              <a href="https://www.instagram.com/p/pLlh7eo4ln/" target="_blank" rel="noopener">View 2014 Borneo International Marathon post on Instagram</a>
+            </blockquote>
+          </div>
+
+          <div class="ig-embed-card reveal">
+            <div class="ig-embed-head">
+              <span class="dive-badge">2012–2013 · Borneo Half</span>
+              <a class="chip-link" href="https://www.instagram.com/p/dawK4oo4s7/" target="_blank" rel="noopener">
+                <i class="fa-brands fa-instagram"></i> Instagram
+              </a>
+            </div>
+            <blockquote
+              class="instagram-media"
+              data-instgrm-captioned
+              data-instgrm-permalink="https://www.instagram.com/p/dawK4oo4s7/?utm_source=ig_embed"
+              data-instgrm-version="14">
+              <a href="https://www.instagram.com/p/dawK4oo4s7/" target="_blank" rel="noopener">View 2012–2013 Borneo International Marathon post on Instagram</a>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Built with curiosity by <strong>Jia Lin Hau (Monkie)</strong> · Hosted on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script async src="https://www.instagram.com/embed.js"></script>
+  <script src="js/scripts.js"></script>
+</body>
+</html>
