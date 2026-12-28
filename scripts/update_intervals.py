@@ -10,8 +10,8 @@ import urllib.error
 import urllib.request
 
 OUTPUT_PATH = Path("assets/data/running_2027.json")
-# Starts Dec 28, 2026 so early prep/test runs for the 2027 goal cycle appear immediately
-CYCLE_START_ISO = "2026-12-28"
+# Starts Jan 1, 2026 to include all 2026 & 2027 training runs
+CYCLE_START_ISO = "2026-01-01"
 METERS_PER_MILE = 1609.344
 RUN_TYPES = {"Run", "TrailRun", "VirtualRun"}
 
@@ -155,7 +155,7 @@ def main() -> int:
         )
 
     payload = {
-        "cycle": "2027 Training Cycle",
+        "cycle": "2026–2027 Training Log",
         "source": "Intervals.icu",
         "since": CYCLE_START_ISO,
         "updated_at": now_utc.strftime("%Y-%m-%d"),
