@@ -747,12 +747,10 @@ function initMusicPlayer() {
 
   const TRACKS = [
     'A Melody for You',
-    'A Quiet Encore',
     'A Secret Kept in the Breeze',
     'After the Streetlights Dim',
     'Beneath the Lantern Glow',
     'Drifting Through Silver Clouds',
-    'Floating on a Cloudy Day',
     'Footsteps in the Rain',
     'Midnight Courtyard Bells',
     'Paper Lanterns at Dusk',
@@ -760,8 +758,6 @@ function initMusicPlayer() {
     'Sunsets in December',
     'The Day You Left',
     'The Silence Between Us',
-    'Twilight Serenade',
-    'Unspoken Echoes',
     'When the Lights Fade',
     'Whispers on the Wind',
     'Wind Chimes at Midnight',
