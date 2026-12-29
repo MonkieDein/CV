@@ -114,8 +114,8 @@
           </p>
         </div>
         <div class="quick-jump">
-          <a class="chip-link" href="#research"><i class="fa-solid fa-book-open"></i> Publications</a>
           <a class="chip-link" href="#projects"><i class="fa-solid fa-cubes"></i> Featured Projects</a>
+          <a class="chip-link" href="#research"><i class="fa-solid fa-book-open"></i> Publications</a>
           <a class="chip-link" href="#download"><i class="fa-solid fa-file-pdf"></i> CV Download</a>
           <a class="chip-link" href="https://scholar.google.com/citations?user=ygX6pZ0AAAAJ" target="_blank" rel="noopener">
             <i class="fa-solid fa-graduation-cap"></i> Google Scholar
@@ -125,140 +125,9 @@
     </section>
 
     <!-- ================================================================
-         RESEARCH & PUBLICATIONS
-         ================================================================ -->
-    <section class="section" id="research">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <div class="section-eyebrow">Academic Contributions</div>
-            <h2 class="section-title">Research &amp; Publications</h2>
-            <p class="section-desc">
-              Risk-averse Reinforcement Learning, Markov Decision Processes, Quantile &amp; Entropic Risk optimization.
-            </p>
-          </div>
-          <div class="filter-bar" id="pubFilterBar" role="group" aria-label="Filter publications by venue">
-            <button class="filter-btn active" data-filter="all" type="button">All (6)</button>
-            <button class="filter-btn" data-filter="neurips" type="button">NeurIPS</button>
-            <button class="filter-btn" data-filter="aistats" type="button">AISTATS</button>
-            <button class="filter-btn" data-filter="proquest" type="button">ProQuest</button>
-            <button class="filter-btn" data-filter="arxiv" type="button">Preprint</button>
-          </div>
-        </div>
-
-        <div class="pub-list" id="pubList">
-          <article class="pub-card reveal" data-venue="neurips">
-            <div class="pub-meta">
-              <span class="venue-badge neurips">NeurIPS 2025</span>
-            </div>
-            <h3 class="pub-title">Risk-Averse Total-Reward Reinforcement Learning</h3>
-            <p class="pub-authors">Xihong Su, <strong>Jia Lin Hau</strong>, Gersi Doko, Kishan Panaganti, Marek Petrik</p>
-            <div class="action-links">
-              <a class="chip-link" href="https://arxiv.org/abs/2506.21683" target="_blank" rel="noopener">
-                <i class="fa-solid fa-file-lines"></i> Paper (arXiv)
-              </a>
-            </div>
-          </article>
-
-          <article class="pub-card reveal" data-venue="proquest">
-            <div class="pub-meta">
-              <span class="venue-badge">ProQuest · Ph.D. Dissertation 2025</span>
-            </div>
-            <h3 class="pub-title">Static Risk Sensitive Reinforcement Learning</h3>
-            <p class="pub-authors"><strong>Jia Lin Hau</strong> · University of New Hampshire (Advisor: Marek Petrik)</p>
-            <div class="action-links">
-              <a class="chip-link" href="https://media.proquest.com/media/hms/PFT/2/9sPwc?_s=1nhFhriy3q2kZQreBezM7WP%2B9Q4%3D" target="_blank" rel="noopener">
-                <i class="fa-solid fa-book"></i> Dissertation (ProQuest)
-              </a>
-              <a class="chip-link" href="https://www.youtube.com/watch?v=rG6k9XsSdiU" target="_blank" rel="noopener">
-                <i class="fa-brands fa-youtube"></i> Presentation
-              </a>
-            </div>
-          </article>
-
-          <article class="pub-card reveal" data-venue="aistats">
-            <div class="pub-meta">
-              <span class="venue-badge aistats">AISTATS 2025</span>
-            </div>
-            <h3 class="pub-title">Q-learning for Quantile MDPs: A Decomposition, Performance, and Convergence Analysis</h3>
-            <p class="pub-authors"><strong>Jia Lin Hau</strong>, Erick Delage, Esther Derman, Mohammad Ghavamzadeh, Marek Petrik</p>
-            <div class="action-links">
-              <a class="chip-link" href="https://proceedings.mlr.press/v258/hau25a.html" target="_blank" rel="noopener">
-                <i class="fa-solid fa-file-lines"></i> Proceedings (PMLR)
-              </a>
-            </div>
-          </article>
-
-          <article class="pub-card reveal" data-venue="neurips">
-            <div class="pub-meta">
-              <span class="venue-badge neurips">NeurIPS 2023</span>
-            </div>
-            <h3 class="pub-title">On Dynamic Programming Decompositions of Static Risk Measures in Markov Decision Processes</h3>
-            <p class="pub-authors"><strong>Jia Lin Hau</strong>, Erick Delage, Marek Petrik, Mohammad Ghavamzadeh</p>
-            <div class="action-links">
-              <a class="chip-link" href="https://openreview.net/pdf?id=LelK6Mfoey" target="_blank" rel="noopener">
-                <i class="fa-solid fa-file-lines"></i> Paper (OpenReview)
-              </a>
-              <button class="chip-link" type="button" onclick="openPDFModal('assets/documents/Counterexamples_in_risk_decompositions_poster.pdf', 'NeurIPS 2023 Poster — Risk Decompositions')">
-                <i class="fa-solid fa-image"></i> View Poster
-              </button>
-              <a class="chip-link" href="https://www.youtube.com/watch?v=EwfRB5RTFPo" target="_blank" rel="noopener">
-                <i class="fa-brands fa-youtube"></i> Presentation
-              </a>
-            </div>
-          </article>
-
-          <article class="pub-card reveal" data-venue="aistats">
-            <div class="pub-meta">
-              <span class="venue-badge aistats">AISTATS 2023</span>
-            </div>
-            <h3 class="pub-title">Entropic Risk Optimization in Discounted MDPs</h3>
-            <p class="pub-authors"><strong>Jia Lin Hau</strong>, Marek Petrik, Mohammad Ghavamzadeh</p>
-            <div class="action-links">
-              <a class="chip-link" href="https://proceedings.mlr.press/v206/lin-hau23a/lin-hau23a.pdf" target="_blank" rel="noopener">
-                <i class="fa-solid fa-file-lines"></i> Paper (PMLR)
-              </a>
-              <button class="chip-link" type="button" onclick="openPDFModal('assets/documents/Entropic Risk MDP poster.pdf', 'AISTATS 2023 Poster — Entropic Risk MDPs')">
-                <i class="fa-solid fa-image"></i> View Poster
-              </button>
-              <a class="chip-link" href="https://www.youtube.com/watch?v=HoZoJLw0NPg" target="_blank" rel="noopener">
-                <i class="fa-brands fa-youtube"></i> Presentation
-              </a>
-            </div>
-          </article>
-
-          <article class="pub-card reveal" data-venue="arxiv">
-            <div class="pub-meta">
-              <span class="venue-badge">arXiv 2022</span>
-            </div>
-            <h3 class="pub-title">RASR: Risk-Averse Soft-Robust MDPs with EVaR and Entropic Risk</h3>
-            <p class="pub-authors"><strong>Jia Lin Hau</strong>, Marek Petrik, Mohammad Ghavamzadeh, Reazul Russel</p>
-            <div class="action-links">
-              <a class="chip-link" href="https://arxiv.org/abs/2209.04067" target="_blank" rel="noopener">
-                <i class="fa-solid fa-file-lines"></i> Preprint (arXiv)
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="reviewing-box reveal">
-          <h3><i class="fa-solid fa-magnifying-glass-chart" style="color: var(--accent-cyan);"></i> Reviewing Services</h3>
-          <div class="pill-cloud">
-            <span class="info-pill"><strong>NeurIPS</strong> 2021, 2025, 2026</span>
-            <span class="info-pill"><strong>ICML</strong> 2022, 2024, 2025</span>
-            <span class="info-pill"><strong>AISTATS</strong> 2024, 2025 (Best Reviewer), 2026</span>
-            <span class="info-pill"><strong>ICLR</strong> 2025</span>
-            <span class="info-pill"><strong>JAIR</strong> 2024, 2025</span>
-            <span class="info-pill"><strong>RLC</strong> 2026</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
          FEATURED PROJECTS
          ================================================================ -->
-    <section class="section section-alt" id="projects">
+    <section class="section" id="projects">
       <div class="container">
         <div class="section-header reveal">
           <div>
@@ -443,6 +312,137 @@
                 </div>
               </article>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         RESEARCH & PUBLICATIONS
+         ================================================================ -->
+    <section class="section section-alt" id="research">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">Academic Contributions</div>
+            <h2 class="section-title">Research &amp; Publications</h2>
+            <p class="section-desc">
+              Risk-averse Reinforcement Learning, Markov Decision Processes, Quantile &amp; Entropic Risk optimization.
+            </p>
+          </div>
+          <div class="filter-bar" id="pubFilterBar" role="group" aria-label="Filter publications by venue">
+            <button class="filter-btn active" data-filter="all" type="button">All (6)</button>
+            <button class="filter-btn" data-filter="neurips" type="button">NeurIPS</button>
+            <button class="filter-btn" data-filter="aistats" type="button">AISTATS</button>
+            <button class="filter-btn" data-filter="proquest" type="button">ProQuest</button>
+            <button class="filter-btn" data-filter="arxiv" type="button">Preprint</button>
+          </div>
+        </div>
+
+        <div class="pub-list" id="pubList">
+          <article class="pub-card reveal" data-venue="neurips">
+            <div class="pub-meta">
+              <span class="venue-badge neurips">NeurIPS 2025</span>
+            </div>
+            <h3 class="pub-title">Risk-Averse Total-Reward Reinforcement Learning</h3>
+            <p class="pub-authors">Xihong Su, <strong>Jia Lin Hau</strong>, Gersi Doko, Kishan Panaganti, Marek Petrik</p>
+            <div class="action-links">
+              <a class="chip-link" href="https://arxiv.org/abs/2506.21683" target="_blank" rel="noopener">
+                <i class="fa-solid fa-file-lines"></i> Paper (arXiv)
+              </a>
+            </div>
+          </article>
+
+          <article class="pub-card reveal" data-venue="proquest">
+            <div class="pub-meta">
+              <span class="venue-badge">ProQuest · Ph.D. Dissertation 2025</span>
+            </div>
+            <h3 class="pub-title">Static Risk Sensitive Reinforcement Learning</h3>
+            <p class="pub-authors"><strong>Jia Lin Hau</strong> · University of New Hampshire (Advisor: Marek Petrik)</p>
+            <div class="action-links">
+              <a class="chip-link" href="https://media.proquest.com/media/hms/PFT/2/9sPwc?_s=1nhFhriy3q2kZQreBezM7WP%2B9Q4%3D" target="_blank" rel="noopener">
+                <i class="fa-solid fa-book"></i> Dissertation (ProQuest)
+              </a>
+              <a class="chip-link" href="https://www.youtube.com/watch?v=rG6k9XsSdiU" target="_blank" rel="noopener">
+                <i class="fa-brands fa-youtube"></i> Presentation
+              </a>
+            </div>
+          </article>
+
+          <article class="pub-card reveal" data-venue="aistats">
+            <div class="pub-meta">
+              <span class="venue-badge aistats">AISTATS 2025</span>
+            </div>
+            <h3 class="pub-title">Q-learning for Quantile MDPs: A Decomposition, Performance, and Convergence Analysis</h3>
+            <p class="pub-authors"><strong>Jia Lin Hau</strong>, Erick Delage, Esther Derman, Mohammad Ghavamzadeh, Marek Petrik</p>
+            <div class="action-links">
+              <a class="chip-link" href="https://proceedings.mlr.press/v258/hau25a.html" target="_blank" rel="noopener">
+                <i class="fa-solid fa-file-lines"></i> Proceedings (PMLR)
+              </a>
+            </div>
+          </article>
+
+          <article class="pub-card reveal" data-venue="neurips">
+            <div class="pub-meta">
+              <span class="venue-badge neurips">NeurIPS 2023</span>
+            </div>
+            <h3 class="pub-title">On Dynamic Programming Decompositions of Static Risk Measures in Markov Decision Processes</h3>
+            <p class="pub-authors"><strong>Jia Lin Hau</strong>, Erick Delage, Marek Petrik, Mohammad Ghavamzadeh</p>
+            <div class="action-links">
+              <a class="chip-link" href="https://openreview.net/pdf?id=LelK6Mfoey" target="_blank" rel="noopener">
+                <i class="fa-solid fa-file-lines"></i> Paper (OpenReview)
+              </a>
+              <button class="chip-link" type="button" onclick="openPDFModal('assets/documents/Counterexamples_in_risk_decompositions_poster.pdf', 'NeurIPS 2023 Poster — Risk Decompositions')">
+                <i class="fa-solid fa-image"></i> View Poster
+              </button>
+              <a class="chip-link" href="https://www.youtube.com/watch?v=EwfRB5RTFPo" target="_blank" rel="noopener">
+                <i class="fa-brands fa-youtube"></i> Presentation
+              </a>
+            </div>
+          </article>
+
+          <article class="pub-card reveal" data-venue="aistats">
+            <div class="pub-meta">
+              <span class="venue-badge aistats">AISTATS 2023</span>
+            </div>
+            <h3 class="pub-title">Entropic Risk Optimization in Discounted MDPs</h3>
+            <p class="pub-authors"><strong>Jia Lin Hau</strong>, Marek Petrik, Mohammad Ghavamzadeh</p>
+            <div class="action-links">
+              <a class="chip-link" href="https://proceedings.mlr.press/v206/lin-hau23a/lin-hau23a.pdf" target="_blank" rel="noopener">
+                <i class="fa-solid fa-file-lines"></i> Paper (PMLR)
+              </a>
+              <button class="chip-link" type="button" onclick="openPDFModal('assets/documents/Entropic Risk MDP poster.pdf', 'AISTATS 2023 Poster — Entropic Risk MDPs')">
+                <i class="fa-solid fa-image"></i> View Poster
+              </button>
+              <a class="chip-link" href="https://www.youtube.com/watch?v=HoZoJLw0NPg" target="_blank" rel="noopener">
+                <i class="fa-brands fa-youtube"></i> Presentation
+              </a>
+            </div>
+          </article>
+
+          <article class="pub-card reveal" data-venue="arxiv">
+            <div class="pub-meta">
+              <span class="venue-badge">arXiv 2022</span>
+            </div>
+            <h3 class="pub-title">RASR: Risk-Averse Soft-Robust MDPs with EVaR and Entropic Risk</h3>
+            <p class="pub-authors"><strong>Jia Lin Hau</strong>, Marek Petrik, Mohammad Ghavamzadeh, Reazul Russel</p>
+            <div class="action-links">
+              <a class="chip-link" href="https://arxiv.org/abs/2209.04067" target="_blank" rel="noopener">
+                <i class="fa-solid fa-file-lines"></i> Preprint (arXiv)
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="reviewing-box reveal">
+          <h3><i class="fa-solid fa-magnifying-glass-chart" style="color: var(--accent-cyan);"></i> Reviewing Services</h3>
+          <div class="pill-cloud">
+            <span class="info-pill"><strong>NeurIPS</strong> 2021, 2025, 2026</span>
+            <span class="info-pill"><strong>ICML</strong> 2022, 2024, 2025</span>
+            <span class="info-pill"><strong>AISTATS</strong> 2024, 2025 (Best Reviewer), 2026</span>
+            <span class="info-pill"><strong>ICLR</strong> 2025</span>
+            <span class="info-pill"><strong>JAIR</strong> 2024, 2025</span>
+            <span class="info-pill"><strong>RLC</strong> 2026</span>
           </div>
         </div>
       </div>
