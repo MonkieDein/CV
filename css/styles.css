@@ -1807,6 +1807,72 @@ main.page-swapping {
   flex: 1;
 }
 
+.project-card-featured {
+  grid-column: 1 / -1;
+}
+
+.project-preview {
+  position: relative;
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  margin-top: 0.25rem;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.project-preview img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-preview:hover {
+  border-color: var(--accent-cyan);
+}
+
+.project-preview:hover img {
+  transform: scale(1.02);
+}
+
+.project-preview-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(7, 11, 20, 0.78) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0.9rem 1rem;
+  opacity: 0.92;
+  transition: opacity var(--transition);
+}
+
+.project-preview:hover .project-preview-overlay {
+  opacity: 1;
+}
+
+.project-preview-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-cyan);
+  color: #070b14;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] .project-preview-badge {
+  color: #ffffff;
+}
+
 /* ==========================================================================
    Awards Grid
    ========================================================================== */
